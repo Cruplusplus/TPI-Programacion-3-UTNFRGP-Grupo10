@@ -27,7 +27,7 @@ namespace TPINT_GRUPO_10_PR3
         {
             Session.Clear();
             Session.Abandon();
-            Response.Redirect("~/Login.aspx");
+            Response.Redirect("~/Vistas/Login.aspx");
         }
     }
 }
