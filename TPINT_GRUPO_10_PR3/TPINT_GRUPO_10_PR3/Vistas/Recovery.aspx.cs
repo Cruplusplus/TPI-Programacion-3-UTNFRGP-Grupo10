@@ -27,19 +27,24 @@ namespace TPINT_GRUPO_10_PR3.Vistas
                 lblMensaje.Text = "Las contraseñas no coinciden.";
                 return;
             }
-
-            // Acá llamás a Negocio para actualizar la contraseña
             string nombreUsuario = txtUsuario.Text;
             string nuevaContraseña = txtNueva.Text;
-
             NegocioUser negocioUser = new NegocioUser();
-            if (negocioUser.Recovery(nombreUsuario, nuevaContraseña))
+            int IdUser=negocioUser.obtenerIdPorNombre(nombreUsuario);
+            if (negocioUser.existeUser(IdUser))
             {
-                lblMensaje.Text = "Contraseña actualizada correctamente.";
+                if (negocioUser.Recovery(nombreUsuario, nuevaContraseña))
+                {
+                    lblMensaje.Text = "Contraseña actualizada correctamente.";
+                }
+                else
+                {
+                    lblMensaje.Text = "Error al actualizar la contraseña.";
+                }
             }
             else
             {
-                lblMensaje.Text = "Error al actualizar la contraseña.";
+                lblMensaje.Text = "Usuario no encontrado en el sistema.";
             }
         }
     }

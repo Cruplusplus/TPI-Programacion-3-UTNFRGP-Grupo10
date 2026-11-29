@@ -20,25 +20,28 @@ namespace TPINT_GRUPO_10_PR3.Vistas
             string nombreUsuario = txtUsername.Value;
             string password = txtPassword.Value;
             Negocio.NegocioUser negocioUser = new Negocio.NegocioUser();
-
-            if (negocioUser.ValidarUsuario(nombreUsuario, password))
+            int idUser = negocioUser.obtenerIdPorNombre(nombreUsuario);
+            if (negocioUser.existeUser(idUser))
             {
-                Session["NombreUser"] = nombreUsuario;
+                if (negocioUser.ValidarUsuario(nombreUsuario, password))
+                {
+                    Session["NombreUser"] = nombreUsuario;
 
-                int rol = negocioUser.obtenerRolPorNombre(nombreUsuario);
+                    int rol = negocioUser.obtenerRolPorNombre(nombreUsuario);
 
-                if (rol == 0)
-                    Response.Redirect("~/Vistas/ABMLMedicos.aspx");   // admin
-                else if (rol == 1)
-                    Response.Redirect("~/Vistas/ABMLPacientes.aspx");   // médico
-                else if (rol == 2)
-                    Response.Redirect("~/Vistas/ABMLPacientes.aspx"); // paciente
-                else
-                    Response.Write("Rol no reconocido por el sistema: " + rol);
+                    if (rol == 0)
+                        Response.Redirect("~/Vistas/ABMLMedicos.aspx");   // admin
+                    else if (rol == 1)
+                        Response.Redirect("~/Vistas/ABMLPacientes.aspx");   // médico
+                    else if (rol == 2)
+                        Response.Redirect("~/Vistas/ABMLPacientes.aspx"); // paciente
+                    else
+                        Response.Write("Rol no reconocido por el sistema: " + rol);
+                }
             }
             else
             {
-                Response.Write("Usuario o contraseña incorrectos");
+                Response.Write("Usuario no encontrado en el sistema");
             }
         }
         protected void lbtnRecovery_Click(object sender, EventArgs e)
