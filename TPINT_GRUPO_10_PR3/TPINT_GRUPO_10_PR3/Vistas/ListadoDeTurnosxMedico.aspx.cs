@@ -1,5 +1,7 @@
 ﻿using System;
+using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data;
 using System.Linq;
 using System.Web;
@@ -7,6 +9,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using TPINT_GRUPO_10_PR3.Datos;
 using TPINT_GRUPO_10_PR3.Negocio;
+
 
 namespace TPINT_GRUPO_10_PR3.Vistas
 {
@@ -29,17 +32,16 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         }
         private void CargarGrilla()
         {
-            if (Session["IdMedico"] == null)
-            {
-                GridView1.DataSource = null;
-                GridView1.DataBind();
-                return;
-            }
-
             int idMedico = Convert.ToInt32(Session["IdMedico"]);
             DataTable dt = negocio.TurnosxMedico(idMedico);
-
             GridView1.DataSource = dt;
+            GridView1.DataBind();
+        }
+        private void CargarTurnos()
+        {
+            TurnoDAL turnoDAL = new TurnoDAL();
+            int idMedico = Convert.ToInt32(Session["IdMedico"]); 
+            GridView1.DataSource = turnoDAL.TurnosxMedico(idMedico); 
             GridView1.DataBind();
         }
         protected void GridView1_RowCommand(object sender, GridViewCommandEventArgs e)

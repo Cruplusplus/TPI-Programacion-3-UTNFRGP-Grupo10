@@ -29,13 +29,24 @@ namespace TPINT_GRUPO_10_PR3.Vistas
                     Session["IdUser"] = idUser;
 
                     int rol = negocioUser.obtenerRolPorNombre(nombreUsuario);
+                    Session["IdRol"] = rol;
 
                     if (rol == 0)
-                        Response.Redirect("~/Vistas/ABMLMedicos.aspx");   // admin
+                    {
+                        Response.Redirect("~/Vistas/ABMLMedicos.aspx", false);   // admin
+                        return;
+                    }
+
                     else if (rol == 1)
-                        Response.Redirect("~/Vistas/ListadoDeTurnosxMedico.aspx");   
+                    {
+                        Response.Redirect("~/Vistas/ListadoDeTurnosxMedico.aspx", false);   // medico
+                        return;
+                    }
                     else
+                    {
                         Response.Write("Rol no reconocido por el sistema: " + rol);
+                        return;
+                    }
                 }
             }
             else

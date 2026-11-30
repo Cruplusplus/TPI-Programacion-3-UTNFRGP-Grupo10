@@ -2,32 +2,38 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <title>Listado de Turnos por Médico</title>
+    <link href="../Estilos/ListadoDeTurnosxMedico.css" rel="stylesheet" type="text/css" />
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
+    <div class="turnos-medico-wrapper">
+        <div class="turnos-medico-card">
+            <h2>Listado de Turnos por Médico</h2>
+            <div class="medico-info-banner">
+                <label>Turnos asignados al médico:</label>
+                <asp:Label ID="lblNombreMedico" runat="server" CssClass="medico-nombre-valor"></asp:Label>
+            </div>
 
-    <h2 style="margin-left: 40px">Listado de Turnos por Médico</h2>
-    <div>
-        <label>Turnos asignados al médico: </label>
-        <asp:Label ID="lblNombreMedico" runat="server"></asp:Label>
+            <div class="tabla-turnos-container">
+                <asp:GridView ID="GridView1" runat="server" AutoGenerateColumns="false"
+                    DataKeyNames="IdTurno" OnRowCommand="GridView1_RowCommand"
+                    CssClass="tabla-turnos" GridLines="None"
+                    EmptyDataText="No hay turnos asignados para este médico."
+                    EmptyDataRowStyle-CssClass="tabla-vacia">
+                    <Columns>
+                        <asp:BoundField DataField="Fecha" HeaderText="Fecha" DataFormatString="{0:dd/MM/yyyy}" />
+                        <asp:BoundField DataField="Hora" HeaderText="Hora" />
+                        <asp:BoundField DataField="Paciente" HeaderText="Paciente" />
+                        <asp:TemplateField HeaderText="Observación">
+                            <ItemTemplate>
+                                <asp:TextBox ID="txtObservacion" runat="server" Text='<%# Eval("Observacion") %>' CssClass="input-observacion" placeholder="Escribir observación..." />
+                            </ItemTemplate>
+                        </asp:TemplateField>
+                        <asp:ButtonField ButtonType="Button" Text="Presente" CommandName="Presente" ControlStyle-CssClass="btn-asistencia btn-presente" />
+                        <asp:ButtonField ButtonType="Button" Text="Ausente" CommandName="Ausente" ControlStyle-CssClass="btn-asistencia btn-ausente" />
+                    </Columns>
+                </asp:GridView>
+            </div>
+        </div>
     </div>
-
-    <asp:GridView ID="GridView1" runat="server" AutoGenerateColumns="false"
-        DataKeyNames="IdTurno" OnRowCommand="GridView1_RowCommand">
-        <Columns>
-            <asp:BoundField DataField="Fecha" HeaderText="Fecha" DataFormatString="{0:dd/MM/yyyy}" />
-            <asp:BoundField DataField="Hora" HeaderText="Hora" />
-            <asp:BoundField DataField="Paciente" HeaderText="Paciente" />
-
-            <asp:TemplateField HeaderText="Observación">
-                <ItemTemplate>
-                    <asp:TextBox ID="txtObservacion" runat="server" Text='<%# Eval("Observacion") %>' />
-                </ItemTemplate>
-            </asp:TemplateField>
-
-            <asp:ButtonField ButtonType="Button" Text="Presente" CommandName="Presente" />
-            <asp:ButtonField ButtonType="Button" Text="Ausente" CommandName="Ausente" />
-        </Columns>
-    </asp:GridView>
-
 </asp:Content>

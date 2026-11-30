@@ -14,12 +14,23 @@ namespace TPINT_GRUPO_10_PR3
         {
             if (Session["NombreUser"] != null)
             {
-                string nombreUsuario = Session["NombreUser"].ToString();
-                lblUsuarioLogueado.Text = nombreUsuario;
+                lblUsuarioLogueado.Text = Session["NombreUser"].ToString();
+
+                int rolActual = Session["IdRol"] != null ? Convert.ToInt32(Session["IdRol"]) : -1;
+                bool esAdmin = (rolActual == 0);
+                bool esMedico = (rolActual == 1);
+
+                hlInformes.Visible = esAdmin;
+                hlMedicos.Visible = esAdmin;
+                hlPacientes.Visible = esAdmin;
+                hlTurnos.Visible = esAdmin;
+                hlListadoTurnos.Visible = esAdmin;
+                hlListadoDeTurnosMedicos.Visible = esMedico;
             }
             else
             {
-                Response.Redirect("~/Vistas/Login.aspx");
+                Response.Redirect("~/Vistas/Login.aspx", false);
+                return;
             }
         }
 
@@ -27,7 +38,8 @@ namespace TPINT_GRUPO_10_PR3
         {
             Session.Clear();
             Session.Abandon();
-            Response.Redirect("~/Vistas/Login.aspx");
+            Response.Redirect("~/Vistas/Login.aspx", false);
+            return;
         }
     }
 }

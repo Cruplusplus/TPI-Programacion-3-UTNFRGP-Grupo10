@@ -18,35 +18,37 @@ namespace TPINT_GRUPO_10_PR3
                 if (Session["IdRol"] == null && !string.IsNullOrEmpty(NombreUsuarioLogueado))
                 {
                     NegocioUser negUser = new NegocioUser();
-                    Session["IdRol"] = negUser.obtenerRolPorNombre(NombreUsuarioLogueado);
+                    int rolObtenido = negUser.obtenerRolPorNombre(NombreUsuarioLogueado);
+                    Session["IdRol"] = rolObtenido;
                 }
-                return Session["IdRol"] != null ? (int)Session["IdRol"] : -1;
+
+                return Session["IdRol"] != null ? Convert.ToInt32(Session["IdRol"]) : -1;
             }
         }
 
         protected override void OnInit(EventArgs e)
         {
-            #if DEBUG
-            if (Session["NombreUser"] == null)
-            {
-                Session["NombreUser"] = "AdminTest";
-                Session["IdRol"] = 0;
-            }
-            #endif
-
             base.OnInit(e);
 
             if (string.IsNullOrEmpty(NombreUsuarioLogueado))
             {
-                Response.Redirect("~/Vistas/Login.aspx", true);
+                Response.Redirect("~/Vistas/Login.aspx", false);
+                return;
             }
         }
 
         public void ValidarRol(int idRolPermitido)
         {
+            if (string.IsNullOrEmpty(NombreUsuarioLogueado))
+            {
+                Response.Redirect("~/Vistas/Login.aspx", false);
+                return;
+            }
+
             if (RolUsuarioLogueado != idRolPermitido)
             {
-                Response.Redirect("~/Vistas/Login.aspx");
+                Response.Redirect("~/Vistas/ListadoDeTurnosxMedico.aspx", false);
+                return;
             }
         }
     }
