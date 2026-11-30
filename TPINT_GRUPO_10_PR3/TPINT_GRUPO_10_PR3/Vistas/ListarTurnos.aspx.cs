@@ -17,10 +17,11 @@ namespace TPINT_GRUPO_10_PR3.Vistas
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            ValidarRol(0);
+
             if (!IsPostBack)
             {
                 CargarGrilla();
-                ValidarRol(0);
             }
         }
 
