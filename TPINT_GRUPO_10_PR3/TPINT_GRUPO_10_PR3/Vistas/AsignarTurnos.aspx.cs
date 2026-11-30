@@ -171,11 +171,11 @@ namespace TPINT_GRUPO_10_PR3.Vistas
                 {
                     IdMedico = idMedico,
                     IdPaciente = idPaciente,
-                    Fecha = fecha.Date,
-                    Hora = hora,
+                    FechaTurno = fecha.Date,
+                    HoraTurno = hora,
                     Asistencia = null,
-                    Observaciones = null,
-                    Estado = true
+                    Observacion = null,
+                    EstadoTurno = true
                 };
 
                 negocioTurno.Agregar(nuevoTurno);

@@ -85,6 +85,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Datos\PacienteDAL.cs" />
+    <Compile Include="Datos\TurnoBLL.cs" />
+    <Compile Include="Datos\TurnoDAL.cs" />
+    <Compile Include="Entidades\Turno.cs" />
     <Compile Include="Entidades\Localidad.cs" />
     <Compile Include="Entidades\Paciente.cs" />
     <Compile Include="Entidades\Provincia.cs" />

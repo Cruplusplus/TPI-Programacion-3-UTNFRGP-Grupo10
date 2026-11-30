@@ -15,15 +15,15 @@ namespace TPINT_GRUPO_10_PR3.Negocio
         {
             ValidarTurno(turno);
 
-            if (turno.Fecha.Date < DateTime.Today)
+            if (turno.FechaTurno.Date < DateTime.Today)
                 throw new ArgumentException("No se puede asignar un turno en una fecha pasada.");
 
             List<TimeSpan> horariosDisponibles = datos.ObtenerHorariosDisponibles(
                 turno.IdMedico,
-                turno.Fecha
+                turno.FechaTurno
             );
 
-            if (!horariosDisponibles.Contains(turno.Hora))
+            if (!horariosDisponibles.Contains(turno.HoraTurno))
                 throw new InvalidOperationException("El horario seleccionado no está disponible.");
 
             datos.Agregar(turno);
@@ -125,10 +125,10 @@ namespace TPINT_GRUPO_10_PR3.Negocio
             if (turno.IdPaciente <= 0)
                 throw new ArgumentException("Debe seleccionar un paciente.");
 
-            if (turno.Fecha == DateTime.MinValue)
+            if (turno.FechaTurno == DateTime.MinValue)
                 throw new ArgumentException("Debe ingresar una fecha válida.");
 
-            if (turno.Hora < TimeSpan.Zero || turno.Hora >= TimeSpan.FromDays(1))
+            if (turno.HoraTurno < TimeSpan.Zero || turno.HoraTurno >= TimeSpan.FromDays(1))
                 throw new ArgumentException("La hora ingresada no es válida.");
         }
 

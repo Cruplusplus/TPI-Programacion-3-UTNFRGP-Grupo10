@@ -31,7 +31,7 @@ namespace TPINT_GRUPO_10_PR3.Datos
                     "AND p.Estado = 1");
 
                 datos.SetearParametro("@IdMedico", turno.IdMedico);
-                datos.SetearParametro("@Dia", (int)turno.Fecha.DayOfWeek);
+                datos.SetearParametro("@Dia", (int)turno.FechaTurno.DayOfWeek);
 
                 datos.EjecutarLectura();
 
@@ -43,9 +43,9 @@ namespace TPINT_GRUPO_10_PR3.Datos
                     TimeSpan horaInicio = (TimeSpan)datos.Lector["HoraInicio"];
                     TimeSpan horaFin = (TimeSpan)datos.Lector["HoraFin"];
 
-                    if (turno.Hora >= horaInicio &&
-                        turno.Hora.Add(duracionTurno) <= horaFin &&
-                        (turno.Hora - horaInicio).Ticks % duracionTurno.Ticks == 0)
+                    if (turno.HoraTurno >= horaInicio &&
+                        turno.HoraTurno.Add(duracionTurno) <= horaFin &&
+                        (turno.HoraTurno - horaInicio).Ticks % duracionTurno.Ticks == 0)
                     {
                         horarioValido = true;
                         break;
@@ -66,7 +66,7 @@ namespace TPINT_GRUPO_10_PR3.Datos
 
                 datos.SetearParametro("@IdPaciente", turno.IdPaciente);
                 datos.SetearParametro("@EstadoPaciente", true);
-                datos.SetearParametro("@Estado", turno.Estado);
+                datos.SetearParametro("@Estado", turno.EstadoTurno);
 
                 if (datos.EjecutarScalar() == 0)
                     throw new InvalidOperationException("El paciente seleccionado no está activo o no existe.");
@@ -79,8 +79,8 @@ namespace TPINT_GRUPO_10_PR3.Datos
                     "AND EstadoTurno = 1");
 
                 datos.SetearParametro("@IdMedico", turno.IdMedico);
-                datos.SetearParametro("@Fecha", turno.Fecha.Date);
-                datos.SetearParametro("@Hora", turno.Hora);
+                datos.SetearParametro("@Fecha", turno.FechaTurno.Date);
+                datos.SetearParametro("@Hora", turno.HoraTurno);
 
                 if (datos.EjecutarScalar() > 0)
                     throw new InvalidOperationException("El médico ya tiene un turno asignado en ese día y horario.");
@@ -93,10 +93,10 @@ namespace TPINT_GRUPO_10_PR3.Datos
 
                 datos.SetearParametro("@IdMedico", turno.IdMedico);
                 datos.SetearParametro("@IdPaciente", turno.IdPaciente);
-                datos.SetearParametro("@FechaTurno", turno.Fecha.Date);
-                datos.SetearParametro("@HoraTurno", turno.Hora);
+                datos.SetearParametro("@FechaTurno", turno.FechaTurno.Date);
+                datos.SetearParametro("@HoraTurno", turno.HoraTurno);
                 datos.SetearParametro("@Observacion",
-                    string.IsNullOrWhiteSpace(turno.Observaciones) ? (object)DBNull.Value : turno.Observaciones.Trim());
+                    string.IsNullOrWhiteSpace(turno.Observacion) ? (object)DBNull.Value : turno.Observacion.Trim());
 
                 datos.EjecutarAccion();
                 datos.ConfirmarTransaccion();
