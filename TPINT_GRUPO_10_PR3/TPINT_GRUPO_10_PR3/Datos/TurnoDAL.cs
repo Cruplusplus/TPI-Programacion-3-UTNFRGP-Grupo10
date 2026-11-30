@@ -486,6 +486,38 @@ namespace TPINT_GRUPO_10_PR3.Datos
                 datos.CerrarConexion();
             }
         }
+        public DataTable TurnosxMedico(int idMedico)
+        {
+            DataTable dt = new DataTable();
+
+            try
+            {
+                datos.SetearConsulta(
+                    "SELECT " +
+                    "t.IdTurno, " +
+                    "t.FechaTurno AS Fecha, " +
+                    "CONVERT(VARCHAR(5), t.HoraTurno, 108) AS Hora, " +
+                    "perpac.Nombre + ', ' + perpac.Apellido AS Paciente " +
+                    "FROM Turno t " +
+                    "INNER JOIN Paciente pac ON t.IdPaciente = pac.IdPaciente " +
+                    "INNER JOIN Persona perpac ON pac.IdPersona = perpac.IdPersona " +
+                    "WHERE t.IdMedico = @IdMedico " +
+                    "AND t.EstadoTurno = 1 " +
+                    "ORDER BY t.FechaTurno ASC, t.HoraTurno ASC");
+
+                datos.SetearParametro("@IdMedico", idMedico);
+
+                datos.EjecutarLectura();
+
+                dt.Load(datos.Lector);
+
+                return dt;
+            }
+            finally
+            {
+                datos.CerrarConexion();
+            }
+        }
     }
     
 }
