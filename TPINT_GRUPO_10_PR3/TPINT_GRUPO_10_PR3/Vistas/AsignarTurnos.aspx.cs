@@ -11,7 +11,7 @@ using TPINT_GRUPO_10_PR3.Negocio;
 
 namespace TPINT_GRUPO_10_PR3.Vistas
 {
-    public partial class AsignarTurnos : System.Web.UI.Page
+    public partial class AsignarTurnos : PageBase
     {
         private NegocioMedico negocioMedico = new NegocioMedico();
         private PacienteBLL negocioPaciente = new PacienteBLL();
@@ -24,6 +24,7 @@ namespace TPINT_GRUPO_10_PR3.Vistas
                 CargarEspecialidades();
                 CargarPacientes();
                 LimpiarCascadaDesdeMedico();
+                ValidarRol(0);
             }
         }
 

@@ -11,7 +11,7 @@ using TPINT_GRUPO_10_PR3.Negocio;
 
 namespace TPINT_GRUPO_10_PR3.Vistas
 {
-    public partial class ListarTurnos : System.Web.UI.Page
+    public partial class ListarTurnos : PageBase
     {
         private readonly TurnoBLL negocioTurno = new TurnoBLL();
 
@@ -20,8 +20,7 @@ namespace TPINT_GRUPO_10_PR3.Vistas
             if (!IsPostBack)
             {
                 CargarGrilla();
-                PageBase pb = new PageBase();
-                pb.ValidarRol(0);
+                ValidarRol(0);
             }
         }
 

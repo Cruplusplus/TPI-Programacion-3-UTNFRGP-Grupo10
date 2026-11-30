@@ -27,7 +27,7 @@
             <asp:HyperLink ID="hlTurnos" runat="server" NavigateUrl="~/Vistas/AsignarTurnos.aspx">Asignación de Turnos</asp:HyperLink>
             <asp:HyperLink ID="hlListadoTurnos" runat="server" NavigateUrl="~/Vistas/ListarTurnos.aspx">Listado de Turnos</asp:HyperLink>
             <asp:HyperLink ID="hlInformes" runat="server" NavigateUrl="~/Vistas/Informes.aspx">Reportes e Informes</asp:HyperLink>
-            <asp:HyperLink ID="hlListadoDeTurnos" runat="server" NavigateUrl="~/Vistas/ListadoDeTurnosxMedico.aspx">Listado de Turnos por medico</asp:HyperLink>
+            <asp:HyperLink ID="hlListadoDeTurnosMedicos" runat="server" NavigateUrl="~/Vistas/ListadoDeTurnosxMedico.aspx">Listado de Turnos por medico</asp:HyperLink>
         </nav>
 
         <main>
