@@ -76,7 +76,9 @@
     <Content Include="Css\Login.css" />
     <Content Include="Css\Recovery.css" />
     <Content Include="Css\Variables.css" />
+    <Content Include="Vistas\AsignarTurnos.aspx" />
     <Content Include="Vistas\Informes.aspx" />
+    <Content Include="Vistas\ListarTurnos.aspx" />
     <Content Include="Vistas\Login.aspx" />
     <Content Include="Vistas\Recovery.aspx" />
     <Content Include="Web.config" />
@@ -125,12 +127,26 @@
     <Compile Include="Site.Master.designer.cs">
       <DependentUpon>Site.Master</DependentUpon>
     </Compile>
+    <Compile Include="Vistas\AsignarTurnos.aspx.cs">
+      <DependentUpon>AsignarTurnos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Vistas\AsignarTurnos.aspx.designer.cs">
+      <DependentUpon>AsignarTurnos.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Vistas\Informes.aspx.cs">
       <DependentUpon>Informes.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Vistas\Informes.aspx.designer.cs">
       <DependentUpon>Informes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Vistas\ListarTurnos.aspx.cs">
+      <DependentUpon>ListarTurnos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Vistas\ListarTurnos.aspx.designer.cs">
+      <DependentUpon>ListarTurnos.aspx</DependentUpon>
     </Compile>
     <Compile Include="Vistas\Login.aspx.cs">
       <DependentUpon>Login.aspx</DependentUpon>
