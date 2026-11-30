@@ -1,12 +1,13 @@
 ﻿using System;
+using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using System;
-using System.Data;
+using TPINT_GRUPO_10_PR3.Datos;
 using TPINT_GRUPO_10_PR3.Negocio;
 
 namespace TPINT_GRUPO_10_PR3.Vistas
@@ -26,6 +27,50 @@ namespace TPINT_GRUPO_10_PR3.Vistas
 
                 GridView1.DataSource = dt;
                 GridView1.DataBind();
+            }
+        }
+        private void CargarGrilla()
+        {
+            if (Session["IdMedico"] == null)
+            {
+                GridView1.DataSource = null;
+                GridView1.DataBind();
+                return;
+            }
+
+            int idMedico = Convert.ToInt32(Session["IdMedico"]);
+            DataTable dt = negocio.TurnosxMedico(idMedico);
+
+            GridView1.DataSource = dt;
+            GridView1.DataBind();
+        }
+        protected void GridView1_RowCommand(object sender, GridViewCommandEventArgs e)
+        {
+            TurnoDAL turnoDAL = new TurnoDAL();
+            if (e.CommandName == "Presente" || e.CommandName == "Ausente")
+            {
+                int index = Convert.ToInt32(e.CommandArgument);
+                int idTurno = Convert.ToInt32(GridView1.DataKeys[index].Value);
+                GridViewRow fila = GridView1.Rows[index];
+                TextBox txtObs = (TextBox)fila.FindControl("txtObservacion");
+
+                string observacion = string.Empty;
+                if (txtObs != null)
+                {
+                    observacion = txtObs.Text.Trim();
+                }
+
+                bool? asistencia = null;
+                if (e.CommandName == "Presente")
+                {
+                    asistencia = true; 
+                }
+                else if (e.CommandName == "Ausente")
+                {
+                    asistencia = false; 
+                }
+                turnoDAL.ActualizarAsistenciaObservacion(idTurno, asistencia, observacion);
+                CargarGrilla();
             }
         }
     }
