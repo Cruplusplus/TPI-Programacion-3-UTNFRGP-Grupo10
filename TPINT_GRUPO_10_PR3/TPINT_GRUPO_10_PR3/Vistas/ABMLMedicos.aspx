@@ -200,7 +200,7 @@
                     <asp:ListItem Text="Sábado" Value="6" />
                 </asp:DropDownList>
 
-                <asp:Button ID="btnFiltrar" runat="server" Text="Filtrar (LIKE)" CssClass="btn btn-primary" CausesValidation="false" OnClick="btnFiltrar_Click" />
+                <asp:Button ID="btnFiltrar" runat="server" Text="Filtrar" CssClass="btn btn-primary" CausesValidation="false" OnClick="btnFiltrar_Click" />
                 <asp:Button ID="btnMostrarTodos" runat="server" Text="Mostrar Todos" CssClass="btn btn-secondary" CausesValidation="false" OnClick="btnMostrarTodos_Click" />
             </div>
 
@@ -219,7 +219,7 @@
                         <asp:BoundField DataField="CorreoElectronico" HeaderText="Correo" />
                         <asp:BoundField DataField="Telefono" HeaderText="Teléfono" />
                         <asp:ButtonField ButtonType="Button" CommandName="EventoEditar" Text="Editar" ControlStyle-CssClass="btn btn-secondary" />
-                        <asp:ButtonField ButtonType="Button" CommandName="EventoEliminar" Text="Eliminar (Baja Lógica)" ControlStyle-CssClass="btn btn-delete" />
+                        <asp:ButtonField ButtonType="Button" CommandName="EventoEliminar" Text="Eliminar" ControlStyle-CssClass="btn btn-delete" />
                     </Columns>
                     <PagerStyle CssClass="grid-pager" />
                 </asp:GridView>
