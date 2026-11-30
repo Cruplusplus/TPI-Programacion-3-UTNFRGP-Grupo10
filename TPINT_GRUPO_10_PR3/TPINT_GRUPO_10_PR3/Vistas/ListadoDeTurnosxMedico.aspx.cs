@@ -11,7 +11,7 @@ using TPINT_GRUPO_10_PR3.Negocio;
 
 namespace TPINT_GRUPO_10_PR3.Vistas
 {
-    public partial class WebForm3 : System.Web.UI.Page
+    public partial class ListadoTurnosXMedico : System.Web.UI.Page
     {
         private TurnoBLL negocio = new TurnoBLL();
         protected void Page_Load(object sender, EventArgs e)

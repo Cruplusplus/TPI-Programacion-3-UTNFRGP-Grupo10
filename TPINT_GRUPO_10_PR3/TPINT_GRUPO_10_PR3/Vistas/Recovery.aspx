@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Recovery.aspx.cs" Inherits="TPINT_GRUPO_10_PR3.Vistas.WebForm2" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Recovery.aspx.cs" Inherits="TPINT_GRUPO_10_PR3.Vistas.Recovery" %>
 
 <!DOCTYPE html>
 

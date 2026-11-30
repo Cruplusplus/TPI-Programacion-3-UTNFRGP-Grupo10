@@ -11,7 +11,7 @@ namespace TPINT_GRUPO_10_PR3.Vistas
 {
 
 
-    public partial class WebForm2
+    public partial class Recovery
     {
 
         /// <summary>

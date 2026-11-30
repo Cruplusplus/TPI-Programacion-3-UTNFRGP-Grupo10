@@ -9,7 +9,7 @@ using TPINT_GRUPO_10_PR3.Entidades;
 
 namespace TPINT_GRUPO_10_PR3.Vistas
 {
-    public partial class WebForm1 : System.Web.UI.Page
+    public partial class Login : System.Web.UI.Page
     {
         protected void Page_Load(object sender, EventArgs e)
         {

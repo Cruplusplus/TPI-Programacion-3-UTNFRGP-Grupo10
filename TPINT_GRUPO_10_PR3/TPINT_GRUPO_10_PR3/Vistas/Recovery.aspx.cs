@@ -8,7 +8,7 @@ using TPINT_GRUPO_10_PR3.Negocio;
 
 namespace TPINT_GRUPO_10_PR3.Vistas
 {
-    public partial class WebForm2 : System.Web.UI.Page
+    public partial class Recovery : System.Web.UI.Page
     {
         protected void Page_Load(object sender, EventArgs e)
         {

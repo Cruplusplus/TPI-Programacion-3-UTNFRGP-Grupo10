@@ -11,7 +11,7 @@ namespace TPINT_GRUPO_10_PR3.Vistas
 {
 
 
-    public partial class WebForm1
+    public partial class Login
     {
 
         /// <summary>
