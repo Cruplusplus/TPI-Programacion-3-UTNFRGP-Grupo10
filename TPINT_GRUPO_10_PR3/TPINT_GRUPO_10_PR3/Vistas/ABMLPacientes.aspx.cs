@@ -16,14 +16,8 @@ namespace TPINT_GRUPO_10_PR3
             {
                 CargarProvincias();
                 CargarGrilla();
-            }
-            if (Session["NombreUser"] != null)
-            {
-                string nombreUsuario = Session["NombreUser"].ToString();
-            }
-            else
-            {
-                Response.Redirect("~/Vistas/Login.aspx");
+                ValidarRol(0);
+
             }
         }
 

@@ -20,6 +20,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
             if (!IsPostBack)
             {
                 CargarGrilla();
+                PageBase pb = new PageBase();
+                pb.ValidarRol(0);
             }
         }
 

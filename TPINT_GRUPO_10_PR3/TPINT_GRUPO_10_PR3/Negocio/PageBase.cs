@@ -36,18 +36,17 @@ namespace TPINT_GRUPO_10_PR3
 
             base.OnInit(e);
 
-            // Si no paso por el Login, redirigimos al WebForm1 de Vistas
             if (string.IsNullOrEmpty(NombreUsuarioLogueado))
             {
                 Response.Redirect("~/Vistas/Login.aspx", true);
             }
         }
 
-        protected void ValidarRol(int idRolPermitido)
+        public void ValidarRol(int idRolPermitido)
         {
             if (RolUsuarioLogueado != idRolPermitido)
             {
-                Response.Redirect("~/Vistas/Login.aspx", true);
+                Response.Redirect("~/Vistas/Login.aspx");
             }
         }
     }
