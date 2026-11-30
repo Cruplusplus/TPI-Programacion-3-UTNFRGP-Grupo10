@@ -25,7 +25,7 @@ namespace TPINT_GRUPO_10_PR3.Vistas
             {
                 CargarEspecialidades();
                 CargarPacientes();
-                LimpiarCascadaDesdeMedico()
+                LimpiarCascadaDesdeMedico();
             }
         }
 

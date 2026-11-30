@@ -16,26 +16,21 @@ namespace TPINT_GRUPO_10_PR3
             {
                 lblUsuarioLogueado.Text = Session["NombreUser"].ToString();
 
-                if (!IsPostBack)
-                {
-                    PageBase paginaActual = this.Page as PageBase;
-                    if (paginaActual != null)
-                    {
-                        // 0 = Administrador, 1 = Medico
-                        bool esAdmin = (paginaActual.RolUsuarioLogueado == 0);
+                int rolActual = Session["IdRol"] != null ? Convert.ToInt32(Session["IdRol"]) : -1;
+                bool esAdmin = (rolActual == 0);
+                bool esMedico = (rolActual == 1);
 
-                        // Ocultar los enlaces exclusivos de Administrador si el usuario es Medico
-                        hlInformes.Visible = esAdmin;
-                        hlMedicos.Visible = esAdmin;
-                        hlPacientes.Visible = esAdmin;
-                        hlTurnos.Visible = esAdmin;
-                        hlListadoTurnos.Visible = esAdmin;
-                    }
-                }
+                hlInformes.Visible = esAdmin;
+                hlMedicos.Visible = esAdmin;
+                hlPacientes.Visible = esAdmin;
+                hlTurnos.Visible = esAdmin;
+                hlListadoTurnos.Visible = esAdmin;
+                hlListadoDeTurnosMedicos.Visible = esMedico;
             }
             else
             {
-                Response.Redirect("~/Vistas/Login.aspx");
+                Response.Redirect("~/Vistas/Login.aspx", false);
+                return;
             }
         }
 
@@ -43,7 +38,8 @@ namespace TPINT_GRUPO_10_PR3
         {
             Session.Clear();
             Session.Abandon();
-            Response.Redirect("~/Vistas/Login.aspx");
+            Response.Redirect("~/Vistas/Login.aspx", false);
+            return;
         }
     }
 }
