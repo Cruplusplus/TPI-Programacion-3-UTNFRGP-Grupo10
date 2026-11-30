@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" MasterPageFile="~/Site.Master" CodeBehind="ListadoDeTurnosxMedico.aspx.cs" Inherits="TPINT_GRUPO_10_PR3.Vistas.WebForm3" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" MasterPageFile="~/Site.Master" CodeBehind="ListadoDeTurnosxMedico.aspx.cs" Inherits="TPINT_GRUPO_10_PR3.Vistas.ListadoTurnosXMedico" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <title>Listado de Turnos por Médico</title>
@@ -6,7 +6,7 @@
 
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
 
-    <h2>Listado de Turnos por Médico</h2>
+    <h2 style="margin-left: 40px">Listado de Turnos por Médico</h2>
     <div>
         <label>Turnos asignados al médico: </label>
         <asp:Label ID="lblNombreMedico" runat="server"></asp:Label>
