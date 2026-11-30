@@ -7,19 +7,19 @@ using TPINT_GRUPO_10_PR3.Datos;
 
 namespace TPINT_GRUPO_10_PR3.Vistas
 {
-    public partial class Informes : System.Web.UI.Page 
+    public partial class Informes : PageBase 
     {
         private readonly InformeBLL _informeBLL = new InformeBLL();
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            ValidarRol(0);
+
             if (!IsPostBack)
             {
                 CargarComboMedicos();
                 LimpiarResultadosGeneral();
                 LimpiarResultadosMedico();
-                PageBase pb = new PageBase();
-                pb.ValidarRol(0);
             }
         }
 
