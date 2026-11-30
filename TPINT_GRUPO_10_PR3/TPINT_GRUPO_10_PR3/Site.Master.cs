@@ -14,24 +14,8 @@ namespace TPINT_GRUPO_10_PR3
         {
             if (Session["NombreUser"] != null)
             {
-                lblUsuarioLogueado.Text = Session["NombreUser"].ToString();
-
-                if (!IsPostBack)
-                {
-                    PageBase paginaActual = this.Page as PageBase;
-                    if (paginaActual != null)
-                    {
-                        // 0 = Administrador, 1 = Medico
-                        bool esAdmin = (paginaActual.RolUsuarioLogueado == 0);
-
-                        // Ocultar los enlaces exclusivos de Administrador si el usuario es Medico
-                        hlInformes.Visible = esAdmin;
-                        hlMedicos.Visible = esAdmin;
-                        hlPacientes.Visible = esAdmin;
-                        hlTurnos.Visible = esAdmin;
-                        hlListadoTurnos.Visible = esAdmin;
-                    }
-                }
+                string nombreUsuario = Session["NombreUser"].ToString();
+                lblUsuarioLogueado.Text = nombreUsuario;
             }
             else
             {

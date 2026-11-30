@@ -96,13 +96,13 @@ namespace TPINT_GRUPO_10_PR3
         protected global::System.Web.UI.WebControls.HyperLink hlInformes;
 
         /// <summary>
-        /// Control hlListadoDeTurnosMedicos.
+        /// Control hlListadoDeTurnos.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.HyperLink hlListadoDeTurnosMedicos;
+        protected global::System.Web.UI.WebControls.HyperLink hlListadoDeTurnos;
 
         /// <summary>
         /// Control MainContent.

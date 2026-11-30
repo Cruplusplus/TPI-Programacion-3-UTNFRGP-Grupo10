@@ -26,6 +26,14 @@ namespace TPINT_GRUPO_10_PR3
 
         protected override void OnInit(EventArgs e)
         {
+            #if DEBUG
+            if (Session["NombreUser"] == null)
+            {
+                Session["NombreUser"] = "AdminTest";
+                Session["IdRol"] = 0;
+            }
+            #endif
+
             base.OnInit(e);
 
             if (string.IsNullOrEmpty(NombreUsuarioLogueado))
@@ -38,7 +46,7 @@ namespace TPINT_GRUPO_10_PR3
         {
             if (RolUsuarioLogueado != idRolPermitido)
             {
-                Response.Redirect("~/Vistas/Login.aspx", true);
+                Response.Redirect("~/Vistas/Login.aspx");
             }
         }
     }
