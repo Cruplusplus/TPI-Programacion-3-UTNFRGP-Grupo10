@@ -47,7 +47,7 @@ namespace TPINT_GRUPO_10_PR3
 
             if (RolUsuarioLogueado != idRolPermitido)
             {
-                Response.Redirect("~/Vistas/ListadoDeTurnosxMedico.aspx", false);
+                Response.Redirect("~/Vistas/Login.aspx", false);
                 return;
             }
         }

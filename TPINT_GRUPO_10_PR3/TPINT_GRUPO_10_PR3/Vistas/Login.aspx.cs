@@ -33,18 +33,17 @@ namespace TPINT_GRUPO_10_PR3.Vistas
 
                     if (rol == 0)
                     {
-                        Response.Redirect("~/Vistas/ABMLMedicos.aspx", false);   // admin
+                        Response.Redirect("~/Vistas/ABMLMedicos.aspx"); 
                         return;
                     }
-
                     else if (rol == 1)
                     {
-                        Response.Redirect("~/Vistas/ListadoDeTurnosxMedico.aspx", false);   // medico
+                        Response.Redirect("~/Vistas/ListadoDeTurnosxMedico.aspx"); 
                         return;
                     }
                     else
                     {
-                        Response.Write("Rol no reconocido por el sistema: " + rol);
+                        Response.Write("Rol no reconocido por el sistema: ");
                         return;
                     }
                 }
