@@ -165,5 +165,9 @@ namespace TPINT_GRUPO_10_PR3.Negocio
             mensaje = "Observaciones actualizadas correctamente.";
             return true;
         }
+        public DataTable TurnosxMedico(int idMedico)
+        {
+            return datos.TurnosxMedico(idMedico);
+        }
     }
 }

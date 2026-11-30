@@ -45,7 +45,7 @@
                 </div>
             <div class="table-responsive">
                 <br />
-                <!-- Listado de Turnos -->
+
 
                 <asp:GridView ID="GridViewListado" runat="server" AutoGenerateColumns="False" AllowPaging="True" PageSize="5"
                     DataKeyNames="IdTurno" CssClass="grid-turnos"

@@ -11,25 +11,21 @@
         <label>Turnos asignados al médico: </label>
         <asp:Label ID="lblNombreMedico" runat="server"></asp:Label>
     </div>
-    <asp:GridView ID="GridView1" runat="server" AutoGenerateColumns="false" OnSelectedIndexChanged="GridView1_SelectedIndexChanged">
-
+    <asp:GridView ID="GridView1" runat="server" AutoGenerateColumns="false"
+    DataKeyNames="IdTurno" OnRowCommand="GridView1_RowCommand">
     <Columns>
-
-        <asp:BoundField DataField="Fecha" HeaderText="Fecha" />
+        <asp:BoundField DataField="Fecha" HeaderText="Fecha" DataFormatString="{0:dd/MM/yyyy}" />
         <asp:BoundField DataField="Hora" HeaderText="Hora" />
         <asp:BoundField DataField="Paciente" HeaderText="Paciente" />
-
-        <asp:ButtonField 
-            ButtonType="Button"
-            Text="Presente"
-            CommandName="Presente" />
-
-        <asp:ButtonField 
-            ButtonType="Button"
-            Text="Ausente"
-            CommandName="Ausente" />
-
+        <asp:TemplateField HeaderText="Observación">
+        <ItemTemplate>
+        <asp:TextBox ID="txtObservacion" runat="server" Text='<%# Eval("Observacion") %>' />
+        </ItemTemplate>
+        </asp:TemplateField>
+        <asp:ButtonField ButtonType="Button" Text="Presente" CommandName="Presente" />
+        <asp:ButtonField ButtonType="Button" Text="Ausente" CommandName="Ausente" />
     </Columns>
 
 </asp:GridView>
+
 </asp:Content>
