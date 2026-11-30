@@ -7,7 +7,7 @@ using TPINT_GRUPO_10_PR3.Datos;
 
 namespace TPINT_GRUPO_10_PR3.Vistas
 {
-    public partial class Informes : System.Web.UI.Page 
+    public partial class Informes : PageBase 
     {
         private readonly InformeBLL _informeBLL = new InformeBLL();
 
@@ -18,8 +18,7 @@ namespace TPINT_GRUPO_10_PR3.Vistas
                 CargarComboMedicos();
                 LimpiarResultadosGeneral();
                 LimpiarResultadosMedico();
-                PageBase pb = new PageBase();
-                pb.ValidarRol(0);
+                ValidarRol(0);
             }
         }
 

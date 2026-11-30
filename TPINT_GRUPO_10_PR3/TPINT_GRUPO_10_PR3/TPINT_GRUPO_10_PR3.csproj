@@ -68,6 +68,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Css\Informes.css" />
+    <Content Include="Css\ListadoTurnos.css" />
     <Content Include="Vistas\ABMLMedicos.aspx" />
     <Content Include="Vistas\ABMLPacientes.aspx" />
     <Content Include="Css\ABMLPacientes.css" />
