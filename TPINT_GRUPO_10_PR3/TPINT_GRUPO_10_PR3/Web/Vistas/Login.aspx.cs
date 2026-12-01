@@ -34,12 +34,14 @@ namespace TPINT_GRUPO_10_PR3.Vistas
 
                     if (rol == 0)
                     {
-                        Response.Redirect("~/Web/Vistas/ABMLMedicos.aspx");
+                        Response.Redirect("/Vistas/ABMLMedicos.aspx", false);   // admin
                         return;
                     }
                     else if (rol == 1)
                     {
-                        Response.Redirect("~/Web/Vistas/ListadoDeTurnosxMedico.aspx");
+                        int idMedico = negocioUser.obtenerIdMedicoPorIdUser(idUser);
+                        Session["IdMedico"] = idMedico;
+                        Response.Redirect("/Vistas/ListadoDeTurnosxMedico.aspx", false);   // medico
                         return;
                     }
                     else
