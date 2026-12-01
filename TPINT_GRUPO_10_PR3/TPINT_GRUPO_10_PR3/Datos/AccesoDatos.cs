@@ -10,7 +10,7 @@ namespace TPINT_GRUPO_10_PR3.Datos
 {
     public class AccesoDatos
     {
-        private readonly string _cadenaConexion = "Data Source=localhost\\SQL2019; Initial Catalog=Clinica_TPI;Integrated Security = True";
+        private readonly string _cadenaConexion = "Data Source=localhost\\sqlexpress; Initial Catalog=Clinica_TPI;Integrated Security = True";
         private SqlConnection _conexion;
         private SqlCommand _comando;
         private SqlDataReader _lector;
