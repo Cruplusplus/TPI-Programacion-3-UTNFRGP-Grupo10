@@ -17,16 +17,16 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         private TurnoBLL negocio = new TurnoBLL();
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack)
+            if (Session["IdMedico"] == null)
             {
-                lblNombreMedico.Text = Session["NombreUser"].ToString();
+                Response.Redirect("/Vistas/Login.aspx");
+                return;
+            }
 
-                int idMedico = Convert.ToInt32(Session["IdMedico"]);
-
-                DataTable dt = negocio.TurnosxMedico(idMedico);
-
-                GridView1.DataSource = dt;
-                GridView1.DataBind();
+            if(!IsPostBack)
+            {
+                lblNombreMedico.Text = Session["NombreUser"] != null ? Session["NombreUser"].ToString() : string.Empty;
+                CargarGrilla();
             }
         }
         private void CargarGrilla()

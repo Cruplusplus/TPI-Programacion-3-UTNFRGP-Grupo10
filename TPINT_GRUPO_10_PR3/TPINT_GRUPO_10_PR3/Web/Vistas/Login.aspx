@@ -18,20 +18,20 @@
                     <label for="txtUsername">Usuario</label>
                     <input type="text" id="txtUsername" runat="server" class="input" />
                     <br />
-                    <asp:RequiredFieldValidator ID="rfvUser" runat="server" ControlToValidate="txtUsername" ErrorMessage="Debe completar el campo para poder iniciar sesion"></asp:RequiredFieldValidator>
+                    <asp:RequiredFieldValidator ID="rfvUser" runat="server" ControlToValidate="txtUsername" ErrorMessage="Debe completar el campo para poder iniciar sesion" ValidationGroup="LoginGroup"></asp:RequiredFieldValidator>
                 </div>
 
                 <div class="campo">
                     <label for="txtPassword">Contraseña</label>
                     <input type="password" id="txtPassword" runat="server" class="input" />
                     <br />
-                    <asp:RequiredFieldValidator ID="rfvPassword" runat="server" ControlToValidate="txtPassword" ErrorMessage="Debe completar la contraseña para poder iniciar sesion"></asp:RequiredFieldValidator>
+                    <asp:RequiredFieldValidator ID="rfvPassword" runat="server" ControlToValidate="txtPassword" ErrorMessage="Debe completar la contraseña para poder iniciar sesion" ValidationGroup="LoginGroup"></asp:RequiredFieldValidator>
                     <br />
                     <asp:LinkButton ID="lbtnRecovery" runat="server" PostBackUrl="~/Web/Vistas/Recovery.aspx" CssClass="link-volver" CausesValidation="false">¿Olvidaste tu contraseña?</asp:LinkButton>
                 </div>
 
                 <div>
-                    <input type="submit" id="btnLogin" value="Iniciar Sesion" runat="server" class="btn-login" OnServerClick="btnLogin_Click" />
+                    <input type="submit" id="btnLogin" value="Iniciar Sesion" runat="server" class="btn-login" OnServerClick="btnLogin_Click" ValidationGroup="LoginGroup" />
                 </div>
             </section>
         </div>

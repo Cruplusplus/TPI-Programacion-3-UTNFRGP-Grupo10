@@ -529,6 +529,7 @@ namespace TPINT_GRUPO_10_PR3.Datos
             try
             {
                 datos.SetearConsulta(
+
                     "SELECT " +
                     "t.IdTurno, " +
                     "t.FechaTurno AS Fecha, " +
