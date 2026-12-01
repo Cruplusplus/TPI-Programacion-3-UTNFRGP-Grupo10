@@ -51,6 +51,24 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         protected global::System.Web.UI.WebControls.Label lblMensajeGen;
 
         /// <summary>
+        /// gvPresentesGen control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.GridView gvPresentesGen;
+
+        /// <summary>
+        /// gvAusentesGen control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.GridView gvAusentesGen;
+
+        /// <summary>
         /// lblTotalGen control.
         /// </summary>
         /// <remarks>
