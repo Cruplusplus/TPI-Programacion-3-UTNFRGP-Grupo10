@@ -91,6 +91,12 @@ namespace TPINT_GRUPO_10_PR3.Vistas
                     lblAusentesGen.Text = $"Ausentes: {ausentes} ({porcAusentes:0.##}%)";
                     lblPendientesGen.Text = $"Pendientes: {pendientes} ({porcPendientes:0.##}%)";
 
+                    gvPresentesGen.DataSource = _informeBLL.ObtenerPacientesPresentes(fechaDesde, fechaHasta);
+                    gvPresentesGen.DataBind();
+
+                    gvAusentesGen.DataSource = _informeBLL.ObtenerPacientesAusentes(fechaDesde, fechaHasta);
+                    gvAusentesGen.DataBind();
+
                     MostrarMensaje(lblMensajeGen, "Informe general generado correctamente.", true);
                 }
                 else
@@ -197,6 +203,12 @@ namespace TPINT_GRUPO_10_PR3.Vistas
             lblPresentesMed.Text = "Presentes: -";
             lblAusentesMed.Text = "Ausentes: -";
             lblPendientesMed.Text = "Pendientes: -";
+
+            gvPresentesGen.DataSource = null;
+            gvPresentesGen.DataBind();
+
+            gvAusentesGen.DataSource = null;
+            gvAusentesGen.DataBind();
         }
     }
 }
