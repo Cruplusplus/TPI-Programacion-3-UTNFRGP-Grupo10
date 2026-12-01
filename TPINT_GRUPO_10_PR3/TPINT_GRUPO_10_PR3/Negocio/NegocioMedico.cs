@@ -8,6 +8,7 @@ namespace TPINT_GRUPO_10_PR3.Negocio
     public class NegocioMedico
     {
         private readonly DaoMedicos dao = new DaoMedicos();
+        private readonly PersonaBLL personaBll = new PersonaBLL();
 
         public List<Medico> Listar(string filtro = "", int idEspecialidad = 0, int dia = -1)
         {
@@ -26,7 +27,7 @@ namespace TPINT_GRUPO_10_PR3.Negocio
         {
             ValidarDatosCompletos(nuevo, esAlta: true);
 
-            if (dao.ExisteDni(nuevo.Dni))
+            if (personaBll.ExisteDni(nuevo.Dni))
                 throw new Exception("Ya existe una persona registrada con ese DNI.");
 
             if (dao.ExisteLegajo(nuevo.Legajo))
@@ -62,31 +63,9 @@ namespace TPINT_GRUPO_10_PR3.Negocio
             dao.Eliminar(idMedico);
         }
 
-        // Métodos puente para combos de la vista
         public List<Especialidad> ListarEspecialidades()
         {
             return dao.ListarEspecialidades();
-        }
-
-        public List<Provincia> ListarProvincias()
-        {
-            return dao.ListarProvincias();
-        }
-
-        public List<Localidad> ListarLocalidades(int idProvincia)
-        {
-            return dao.ListarLocalidades(idProvincia);
-        }
-
-        public int ObtenerProvinciaPorLocalidad(int idLocalidad)
-        {
-            return dao.ObtenerProvinciaPorLocalidad(idLocalidad);
-        }
-
-        // Validaciones de unicidad para la vista
-        public bool ExisteDni(string dni)
-        {
-            return dao.ExisteDni(dni);
         }
 
         public bool ExisteLegajo(string legajo)
@@ -245,17 +224,24 @@ namespace TPINT_GRUPO_10_PR3.Negocio
 
         private void ValidarFechaNacimiento(Medico med)
         {
-            DateTime hoy = DateTime.Today;
-
-            if (med.FechaNacimiento > hoy)
+            if (med.FechaNacimiento > DateTime.Today)
                 throw new Exception("La fecha de nacimiento no puede ser futura.");
 
-            int edad = hoy.Year - med.FechaNacimiento.Year;
-            if (med.FechaNacimiento > hoy.AddYears(-edad))
+            if (!EsFechaNacimientoValida(med.FechaNacimiento))
+                throw new Exception("El medico debe ser mayor de 21 años.");
+        }
+
+        public bool EsFechaNacimientoValida(DateTime fechaNacimiento)
+        {
+            DateTime hoy = DateTime.Today;
+            if (fechaNacimiento == DateTime.MinValue || fechaNacimiento > hoy)
+                return false;
+
+            int edad = hoy.Year - fechaNacimiento.Year;
+            if (fechaNacimiento > hoy.AddYears(-edad))
                 edad--;
 
-            if (edad < 21)
-                throw new Exception("El medico debe ser mayor de 21 años.");
+            return edad >= 21;
         }
 
         private void ValidarCredencialesAlta(Medico med)

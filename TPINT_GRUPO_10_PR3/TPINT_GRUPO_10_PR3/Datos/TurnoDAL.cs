@@ -107,18 +107,7 @@ namespace TPINT_GRUPO_10_PR3.Datos
                 if (idPacienteReal <= 0)
                     throw new InvalidOperationException("El paciente seleccionado no está activo o no existe.");
 
-                datos.SetearConsulta(
-                    "SELECT COUNT(1) FROM Turno " +
-                    "WHERE IdMedico = @IdMedico " +
-                    "AND CAST(FechaTurno AS DATE) = @Fecha " +
-                    "AND HoraTurno = @Hora " +
-                    "AND EstadoTurno = 1");
-
-                datos.SetearParametro("@IdMedico", turno.IdMedico);
-                datos.SetearParametro("@Fecha", turno.FechaTurno.Date);
-                datos.SetearParametro("@Hora", turno.HoraTurno);
-
-                if (datos.EjecutarScalar() > 0)
+                if (ExisteTurnoEnHorario(turno.IdMedico, turno.FechaTurno, turno.HoraTurno))
                     throw new InvalidOperationException("El medico ya tiene un turno asignado en ese dia y horario.");
 
                 datos.SetearConsulta(
@@ -233,23 +222,28 @@ namespace TPINT_GRUPO_10_PR3.Datos
         {
             try
             {
-                datos.SetearConsulta(
-                    "SELECT COUNT(1) FROM Turno " +
-                    "WHERE IdMedico = @IdMedico " +
-                    "AND CAST(FechaTurno AS DATE) = @Fecha " +
-                    "AND HoraTurno = @Hora " +
-                    "AND EstadoTurno = 1");
-
-                datos.SetearParametro("@IdMedico", idMedico);
-                datos.SetearParametro("@Fecha", fecha.Date);
-                datos.SetearParametro("@Hora", hora);
-
-                return datos.EjecutarScalar() > 0;
+                return ExisteTurnoEnHorario(idMedico, fecha, hora);
             }
             finally
             {
                 datos.CerrarConexion();
             }
+        }
+
+        private bool ExisteTurnoEnHorario(int idMedico, DateTime fecha, TimeSpan hora)
+        {
+            datos.SetearConsulta(
+                "SELECT COUNT(1) FROM Turno " +
+                "WHERE IdMedico = @IdMedico " +
+                "AND CAST(FechaTurno AS DATE) = @Fecha " +
+                "AND HoraTurno = @Hora " +
+                "AND EstadoTurno = 1");
+
+            datos.SetearParametro("@IdMedico", idMedico);
+            datos.SetearParametro("@Fecha", fecha.Date);
+            datos.SetearParametro("@Hora", hora);
+
+            return datos.EjecutarScalar() > 0;
         }
 
         public DataTable ListarGrilla(

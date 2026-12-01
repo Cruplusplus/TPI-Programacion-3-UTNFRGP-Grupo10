@@ -89,12 +89,16 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Datos\PacienteDAL.cs" />
+    <Compile Include="Datos\PersonaDAL.cs" />
     <Compile Include="Datos\TurnoDAL.cs" />
+    <Compile Include="Datos\UbicacionDAL.cs" />
     <Compile Include="Entidades\Turno.cs" />
     <Compile Include="Entidades\Localidad.cs" />
     <Compile Include="Entidades\Paciente.cs" />
     <Compile Include="Entidades\Provincia.cs" />
     <Compile Include="Negocio\PacienteBLL.cs" />
+    <Compile Include="Negocio\PersonaBLL.cs" />
+    <Compile Include="Negocio\UbicacionBLL.cs" />
     <Compile Include="Web\Base\PageBase.cs">
       <SubType>ASPXCodeBehind</SubType>
     </Compile>

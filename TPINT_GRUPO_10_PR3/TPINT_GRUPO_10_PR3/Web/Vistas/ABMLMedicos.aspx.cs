@@ -9,6 +9,8 @@ namespace TPINT_GRUPO_10_PR3
     public partial class Medicos : PageBase
     {
         private readonly NegocioMedico medNeg = new NegocioMedico();
+        private readonly UbicacionBLL ubicacionBll = new UbicacionBLL();
+        private readonly PersonaBLL personaBll = new PersonaBLL();
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -25,7 +27,7 @@ namespace TPINT_GRUPO_10_PR3
         private void CargarProvincias()
         {
             ddlProvincia.Items.Clear();
-            ddlProvincia.DataSource = medNeg.ListarProvincias();
+            ddlProvincia.DataSource = ubicacionBll.ListarProvincias();
             ddlProvincia.DataTextField = "NombreProvincia";
             ddlProvincia.DataValueField = "IdProvincia";
             ddlProvincia.DataBind();
@@ -38,7 +40,7 @@ namespace TPINT_GRUPO_10_PR3
         private void CargarLocalidades(int idProvincia)
         {
             ddlLocalidad.Items.Clear();
-            ddlLocalidad.DataSource = medNeg.ListarLocalidades(idProvincia);
+            ddlLocalidad.DataSource = ubicacionBll.ListarLocalidades(idProvincia);
             ddlLocalidad.DataTextField = "NombreLocalidad";
             ddlLocalidad.DataValueField = "IdLocalidad";
             ddlLocalidad.DataBind();
@@ -113,7 +115,7 @@ namespace TPINT_GRUPO_10_PR3
                 return; 
             }
             
-            args.IsValid = !medNeg.ExisteDni(args.Value.Trim());
+            args.IsValid = !personaBll.ExisteDni(args.Value.Trim());
         }
 
         protected void cvUsuarioUnico_ServerValidate(object source, ServerValidateEventArgs args)
@@ -129,18 +131,8 @@ namespace TPINT_GRUPO_10_PR3
 
         protected void cvFechaNac_ServerValidate(object source, ServerValidateEventArgs args)
         {
-            if (DateTime.TryParse(args.Value, out DateTime fecha))
-            {
-                DateTime hoy = DateTime.Today;
-                int edad = hoy.Year - fecha.Year;
-                if (fecha > hoy.AddYears(-edad)) edad--;
-                
-                args.IsValid = (edad >= 21 && fecha <= hoy);
-            }
-            else
-            {
-                args.IsValid = false;
-            }
+            args.IsValid = DateTime.TryParse(args.Value, out DateTime fecha) &&
+                medNeg.EsFechaNacimientoValida(fecha);
         }
 
         protected void cvDiasAtencion_ServerValidate(object source, ServerValidateEventArgs args)
@@ -308,7 +300,7 @@ namespace TPINT_GRUPO_10_PR3
             txtFechaNac.Text = med.FechaNacimiento.ToString("yyyy-MM-dd");
             txtDireccion.Text = med.Direccion;
 
-            int idProvincia = medNeg.ObtenerProvinciaPorLocalidad(med.IdLocalidad);
+            int idProvincia = ubicacionBll.ObtenerProvinciaPorLocalidad(med.IdLocalidad);
             ddlProvincia.SelectedValue = idProvincia.ToString();
             CargarLocalidades(idProvincia);
             ddlLocalidad.SelectedValue = med.IdLocalidad.ToString();

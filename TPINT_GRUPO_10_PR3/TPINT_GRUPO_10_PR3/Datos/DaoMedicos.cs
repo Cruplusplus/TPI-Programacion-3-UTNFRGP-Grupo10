@@ -344,20 +344,6 @@ namespace TPINT_GRUPO_10_PR3.Datos
             return med;
         }
 
-        public bool ExisteDni(string dni)
-        {
-            try
-            {
-                datos.SetearConsulta("SELECT COUNT(1) FROM Persona WHERE Dni = @Dni");
-                datos.SetearParametro("@Dni", dni.Trim());
-                return datos.EjecutarScalar() > 0;
-            }
-            finally
-            {
-                datos.CerrarConexion();
-            }
-        }
-
         public bool ExisteLegajo(string legajo)
         {
             try
@@ -435,72 +421,6 @@ namespace TPINT_GRUPO_10_PR3.Datos
                 }
 
                 return lista;
-            }
-            finally
-            {
-                datos.CerrarConexion();
-            }
-        }
-
-        public List<Provincia> ListarProvincias()
-        {
-            List<Provincia> lista = new List<Provincia>();
-
-            try
-            {
-                datos.SetearConsulta("SELECT IdProvincia, NombreProvincia FROM Provincia ORDER BY NombreProvincia ASC");
-                datos.EjecutarLectura();
-
-                while (datos.Lector.Read())
-                {
-                    Provincia prov = new Provincia();
-                    prov.IdProvincia = (int)datos.Lector["IdProvincia"];
-                    prov.NombreProvincia = datos.Lector["NombreProvincia"].ToString();
-                    lista.Add(prov);
-                }
-
-                return lista;
-            }
-            finally
-            {
-                datos.CerrarConexion();
-            }
-        }
-
-        public List<Localidad> ListarLocalidades(int idProvincia)
-        {
-            List<Localidad> lista = new List<Localidad>();
-
-            try
-            {
-                datos.SetearConsulta("SELECT IdLocalidad, IdProvincia, NombreLocalidad FROM Localidad WHERE IdProvincia = @IdProvincia ORDER BY NombreLocalidad ASC");
-                datos.SetearParametro("@IdProvincia", idProvincia);
-                datos.EjecutarLectura();
-
-                while (datos.Lector.Read())
-                {
-                    Localidad loc = new Localidad();
-                    loc.IdLocalidad = (int)datos.Lector["IdLocalidad"];
-                    loc.IdProvincia = (int)datos.Lector["IdProvincia"];
-                    loc.NombreLocalidad = datos.Lector["NombreLocalidad"].ToString();
-                    lista.Add(loc);
-                }
-
-                return lista;
-            }
-            finally
-            {
-                datos.CerrarConexion();
-            }
-        }
-
-        public int ObtenerProvinciaPorLocalidad(int idLocalidad)
-        {
-            try
-            {
-                datos.SetearConsulta("SELECT IdProvincia FROM Localidad WHERE IdLocalidad = @IdLocalidad");
-                datos.SetearParametro("@IdLocalidad", idLocalidad);
-                return datos.EjecutarScalar();
             }
             finally
             {

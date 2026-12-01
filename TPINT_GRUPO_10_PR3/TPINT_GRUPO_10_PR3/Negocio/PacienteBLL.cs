@@ -9,12 +9,13 @@ namespace TPINT_GRUPO_10_PR3.Negocio
     public class PacienteBLL
     {
         private readonly PacienteDAL pacienteDal = new PacienteDAL();
+        private readonly PersonaBLL personaBll = new PersonaBLL();
 
         public void Agregar(Paciente nuevo)
         {
             ValidarDatosPaciente(nuevo, esAlta: true);
 
-            if (pacienteDal.ExisteDni(nuevo.Dni))
+            if (personaBll.ExisteDni(nuevo.Dni))
             {
                 throw new Exception("Ya existe una persona registrada con el DNI " + nuevo.Dni + ".");
             }
@@ -52,22 +53,6 @@ namespace TPINT_GRUPO_10_PR3.Negocio
         {
             if (string.IsNullOrWhiteSpace(dni)) return null;
             return pacienteDal.ObtenerPorDni(dni);
-        }
-
-        public bool ExisteDni(string dni)
-        {
-            if (string.IsNullOrWhiteSpace(dni)) return false;
-            return pacienteDal.ExisteDni(dni);
-        }
-
-        public List<Provincia> ListarProvincias()
-        {
-            return pacienteDal.ListarProvincias();
-        }
-
-        public List<Localidad> ListarLocalidades(int idProvincia)
-        {
-            return pacienteDal.ListarLocalidades(idProvincia);
         }
 
         private void ValidarDatosPaciente(Paciente p, bool esAlta)

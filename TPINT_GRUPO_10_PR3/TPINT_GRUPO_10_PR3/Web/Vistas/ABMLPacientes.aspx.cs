@@ -9,6 +9,7 @@ namespace TPINT_GRUPO_10_PR3
     public partial class ABMLPacientes : PageBase
     {
         private readonly PacienteBLL pacBll = new PacienteBLL();
+        private readonly UbicacionBLL ubicacionBll = new UbicacionBLL();
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -23,7 +24,7 @@ namespace TPINT_GRUPO_10_PR3
 
         private void CargarProvincias()
         {
-            var provincias = pacBll.ListarProvincias();
+            var provincias = ubicacionBll.ListarProvincias();
 
             ddlProvincia.Items.Clear();
             ddlProvincia.DataSource = provincias;
@@ -46,7 +47,7 @@ namespace TPINT_GRUPO_10_PR3
         private void CargarLocalidades(int idProvincia)
         {
             ddlLocalidad.Items.Clear();
-            ddlLocalidad.DataSource = pacBll.ListarLocalidades(idProvincia);
+            ddlLocalidad.DataSource = ubicacionBll.ListarLocalidades(idProvincia);
             ddlLocalidad.DataTextField = "NombreLocalidad";
             ddlLocalidad.DataValueField = "IdLocalidad";
             ddlLocalidad.DataBind();
