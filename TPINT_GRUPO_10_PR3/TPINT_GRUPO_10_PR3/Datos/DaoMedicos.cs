@@ -382,6 +382,37 @@ namespace TPINT_GRUPO_10_PR3.Datos
             }
         }
 
+        public bool ExisteDniEnOtroMedico(string dni, int idMedicoActual)
+        {
+            try
+            {
+                datos.SetearConsulta("SELECT COUNT(1) FROM Persona p INNER JOIN Medico m ON p.IdPersona = m.IdMedico " +
+                                     "WHERE p.Dni = @Dni AND m.IdMedico <> @IdMedico");
+                datos.SetearParametro("@Dni", dni.Trim());
+                datos.SetearParametro("@IdMedico", idMedicoActual);
+                return datos.EjecutarScalar() > 0;
+            }
+            finally
+            {
+                datos.CerrarConexion();
+            }
+        }
+
+        public bool ExisteLegajoEnOtroMedico(string legajo, int idMedicoActual)
+        {
+            try
+            {
+                datos.SetearConsulta("SELECT COUNT(1) FROM Medico WHERE Legajo = @Legajo AND IdMedico <> @IdMedico");
+                datos.SetearParametro("@Legajo", legajo.Trim());
+                datos.SetearParametro("@IdMedico", idMedicoActual);
+                return datos.EjecutarScalar() > 0;
+            }
+            finally
+            {
+                datos.CerrarConexion();
+            }
+        }
+
         public List<Especialidad> ListarEspecialidades()
         {
             List<Especialidad> lista = new List<Especialidad>();

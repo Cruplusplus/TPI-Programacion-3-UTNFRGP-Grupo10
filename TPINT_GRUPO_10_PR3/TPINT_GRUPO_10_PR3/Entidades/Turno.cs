@@ -14,7 +14,7 @@ namespace TPINT_GRUPO_10_PR3.Entidades
         public TimeSpan HoraTurno { get; set; }
         public int? Asistencia { get; set; } // 0 = Pendiente, 1 = Presente, 2 = Ausente
         public string Observacion { get; set; }
-        public bool EstadoTurno { get; set; } // true = Activo, false = Cancelado / Baja lógica
+        public bool EstadoTurno { get; set; } // true = Activo, false = Cancelado / Baja logica
 
         public Medico Medico { get; set; }
         public Paciente Paciente { get; set; }

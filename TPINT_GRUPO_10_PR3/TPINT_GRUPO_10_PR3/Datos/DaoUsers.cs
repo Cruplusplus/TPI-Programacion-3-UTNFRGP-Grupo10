@@ -16,7 +16,6 @@ namespace TPINT_GRUPO_10_PR3.Datos
             string sql = "SELECT * FROM Users";
             return ds.ObtenerTabla("Users", sql);
         }
-
         public bool ExisteUser(int IdUser)
         {
             string sql = "SELECT COUNT(*) FROM Users WHERE IdUser = @IdUser";
@@ -27,7 +26,6 @@ namespace TPINT_GRUPO_10_PR3.Datos
             DataTable tabla = ds.ObtenerTabla("Users", sql, parametros);
             return Convert.ToInt32(tabla.Rows[0][0]) > 0;
         }
-
         public DataTable obtenerUserPorNombre(string nombreUsuario)
         {
             string sql = "SELECT * FROM Users WHERE NombreUser = @NombreUser";

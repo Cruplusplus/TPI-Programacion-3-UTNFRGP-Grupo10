@@ -13,7 +13,7 @@ namespace TPINT_GRUPO_10_PR3.Datos
         public void Agregar(Turno turno)
         {
             if (turno == null)
-                throw new ArgumentException("Los datos del turno son inválidos.");
+                throw new ArgumentException("Los datos del turno son invalidos.");
 
             try
             {
@@ -55,20 +55,56 @@ namespace TPINT_GRUPO_10_PR3.Datos
                 datos.CerrarConexion();
 
                 if (!horarioValido)
-                    throw new InvalidOperationException("La hora seleccionada no corresponde a un bloque de 1 hora válido dentro del horario del médico.");
+                    throw new InvalidOperationException("La hora seleccionada no corresponde a un bloque de 1 hora valido dentro del horario del medico.");
 
-                datos.SetearConsulta(
-                    "SELECT COUNT(1) FROM Paciente pac " +
+                     datos.SetearConsulta(
+                    "SELECT TOP 1 Pac.IdPaciente " +
+                    "FROM Paciente pac " + 
                     "INNER JOIN Persona p ON pac.IdPersona = p.IdPersona " +
                     "WHERE pac.IdPaciente = @IdPaciente " +
                     "AND pac.EstadoPaciente = @EstadoPaciente " +
+                    "AND p.Estado = @Estado " +
+                    "ORDER BY CASE WHEN pac.IdPaciente = @IdPaciente THEN 0 ELSE 1 END");
+
+                    datos.SetearParametro("@IdPaciente", turno.IdPaciente);
+                    datos.SetearParametro("@EstadoPaciente", true);
+                    datos.SetearParametro("@Estado", turno.EstadoTurno);
+
+                    datos.EjecutarLectura();
+
+                    int idPacienteReal = 0;
+                if (datos.Lector.Read())
+                    {
+                    idPacienteReal = (int)datos.Lector["IdPaciente"];
+                    }
+
+                    datos.CerrarConexion();
+
+                if (idPacienteReal == 0)
+                    {
+                    datos.SetearConsulta(
+                    "SELECT TOP 1 pac.IdPaciente " +
+                    "FROM Paciente pac " +
+                    "INNER JOIN Persona p ON pac.IdPersona = p.IdPersona " +
+                    "WHERE pac.IdPersona = @IdPaciente " +
+                    "AND pac.EstadoPaciente = @EstadoPaciente " +
                     "AND p.Estado = @Estado");
 
-                datos.SetearParametro("@IdPaciente", turno.IdPaciente);
-                datos.SetearParametro("@EstadoPaciente", true);
-                datos.SetearParametro("@Estado", turno.EstadoTurno);
+                    datos.SetearParametro("@IdPaciente", turno.IdPaciente);
+                    datos.SetearParametro("@EstadoPaciente", true);
+                    datos.SetearParametro("@Estado", turno.EstadoTurno);
 
-                if (datos.EjecutarScalar() == 0)
+                    datos.EjecutarLectura();
+
+                 if (datos.Lector.Read())
+                    {
+                    idPacienteReal = (int)datos.Lector["IdPaciente"];
+                     }
+
+                    datos.CerrarConexion();
+                    }
+
+                if (idPacienteReal <= 0)
                     throw new InvalidOperationException("El paciente seleccionado no está activo o no existe.");
 
                 datos.SetearConsulta(
@@ -83,7 +119,7 @@ namespace TPINT_GRUPO_10_PR3.Datos
                 datos.SetearParametro("@Hora", turno.HoraTurno);
 
                 if (datos.EjecutarScalar() > 0)
-                    throw new InvalidOperationException("El médico ya tiene un turno asignado en ese día y horario.");
+                    throw new InvalidOperationException("El medico ya tiene un turno asignado en ese dia y horario.");
 
                 datos.SetearConsulta(
                     "INSERT INTO Turno " +
@@ -92,7 +128,7 @@ namespace TPINT_GRUPO_10_PR3.Datos
                     "(@IdMedico, @IdPaciente, @FechaTurno, @HoraTurno, NULL, @Observacion, 1)");
 
                 datos.SetearParametro("@IdMedico", turno.IdMedico);
-                datos.SetearParametro("@IdPaciente", turno.IdPaciente);
+                datos.SetearParametro("@IdPaciente",  idPacienteReal);
                 datos.SetearParametro("@FechaTurno", turno.FechaTurno.Date);
                 datos.SetearParametro("@HoraTurno", turno.HoraTurno);
                 datos.SetearParametro("@Observacion",
