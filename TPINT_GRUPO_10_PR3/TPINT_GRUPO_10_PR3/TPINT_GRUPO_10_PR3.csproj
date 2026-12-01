@@ -117,8 +117,8 @@
       <DependentUpon>ABMLPacientes.aspx</DependentUpon>
     </Compile>
     <Compile Include="Datos\AccesoDatos.cs" />
-    <Compile Include="Datos\DaoMedicos.cs" />
-    <Compile Include="Datos\DaoUsers.cs" />
+    <Compile Include="Datos\MedicoDAL.cs" />
+    <Compile Include="Datos\UsuarioDAL.cs" />
     <Compile Include="Datos\InformeDAL.cs" />
     <Compile Include="Entidades\Especialidad.cs" />
     <Compile Include="Entidades\HorarioMedico.cs" />
@@ -126,8 +126,8 @@
     <Compile Include="Entidades\Persona.cs" />
     <Compile Include="Entidades\Rol.cs" />
     <Compile Include="Entidades\Usuario.cs" />
-    <Compile Include="Negocio\NegocioMedico.cs" />
-    <Compile Include="Negocio\NegocioUser.cs" />
+    <Compile Include="Negocio\MedicoBLL.cs" />
+    <Compile Include="Negocio\UsuarioBLL.cs" />
     <Compile Include="Negocio\TurnoBLL.cs" />
     <Compile Include="Negocio\InformeBLL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

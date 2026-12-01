@@ -7,11 +7,11 @@ using TPINT_GRUPO_10_PR3.Datos;
 
 namespace TPINT_GRUPO_10_PR3.Negocio
 {
-    public class NegocioUser
+    public class UsuarioBLL
     {
         public bool ValidarUsuario(string nombreUsuario, string password)
         {
-            DataTable tabla = new DaoUsers().obtenerUserPorNombre(nombreUsuario);
+            DataTable tabla = new UsuarioDAL().obtenerUserPorNombre(nombreUsuario);
             if (tabla.Rows.Count == 0)
             {
                 return false;
@@ -25,8 +25,8 @@ namespace TPINT_GRUPO_10_PR3.Negocio
         }
         public bool Recovery(string nombreUsuario, string password)
         {
-            DaoUsers daoUsers = new DaoUsers();
-            if(daoUsers.modificarPassword(nombreUsuario, password))
+            UsuarioDAL usuarioDal = new UsuarioDAL();
+            if(usuarioDal.modificarPassword(nombreUsuario, password))
             {
                 return true;
             }
@@ -34,23 +34,23 @@ namespace TPINT_GRUPO_10_PR3.Negocio
         }
         public int obtenerIdPorNombre(string nombreUsuario)
         {
-            DaoUsers daoUsers = new DaoUsers();
-            return Convert.ToInt32(daoUsers.obtenerIdPorNombre(nombreUsuario).Rows[0]["IdUser"]);
+            UsuarioDAL usuarioDal = new UsuarioDAL();
+            return Convert.ToInt32(usuarioDal.obtenerIdPorNombre(nombreUsuario).Rows[0]["IdUser"]);
         }
         public int obtenerRolPorNombre(string nombreUsuario)
         {
-            DaoUsers daoUsers = new DaoUsers();
-            return daoUsers.obtenerRolPorNombre(nombreUsuario);
+            UsuarioDAL usuarioDal = new UsuarioDAL();
+            return usuarioDal.obtenerRolPorNombre(nombreUsuario);
         }
         public bool existeUser(int IdUser)
         {
-            DaoUsers daoUsers = new DaoUsers();
-            return daoUsers.ExisteUser(IdUser);
+            UsuarioDAL usuarioDal = new UsuarioDAL();
+            return usuarioDal.ExisteUser(IdUser);
         }
         public int obtenerIdMedicoPorIdUser(int IdUser)
         {
-            DaoUsers daoUsers = new DaoUsers();
-            return daoUsers.obtenerIdMedicoPorIdUser(IdUser);
+            UsuarioDAL usuarioDal = new UsuarioDAL();
+            return usuarioDal.obtenerIdMedicoPorIdUser(IdUser);
         }
     }
 }

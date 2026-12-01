@@ -21,7 +21,7 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         {
             string nombreUsuario = txtUsername.Value;
             string password = txtPassword.Value;
-            Negocio.NegocioUser negocioUser = new Negocio.NegocioUser();
+            Negocio.UsuarioBLL negocioUser = new Negocio.UsuarioBLL();
             int idUser = negocioUser.obtenerIdPorNombre(nombreUsuario);
             if (negocioUser.existeUser(idUser))
             {
@@ -40,7 +40,7 @@ namespace TPINT_GRUPO_10_PR3.Vistas
                     }
                     else if (rol == 1)
                     {
-                        Negocio.NegocioMedico negMed = new Negocio.NegocioMedico();
+                        Negocio.MedicoBLL negMed = new Negocio.MedicoBLL();
                         int idMedico = negMed.ObtenerIdMedicoPorIdUser(idUser);
                         Session["IdMedico"] = idMedico;
                         Response.Redirect("~/Web/Vistas/ListadoDeTurnosxMedico.aspx", false);

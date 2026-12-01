@@ -30,7 +30,7 @@ namespace TPINT_GRUPO_10_PR3.Vistas
             }
             string nombreUsuario = txtUsuario.Text;
             string nuevaContraseña = txtNueva.Text;
-            NegocioUser negocioUser = new NegocioUser();
+            UsuarioBLL negocioUser = new UsuarioBLL();
             int IdUser=negocioUser.obtenerIdPorNombre(nombreUsuario);
             if (negocioUser.existeUser(IdUser))
             {

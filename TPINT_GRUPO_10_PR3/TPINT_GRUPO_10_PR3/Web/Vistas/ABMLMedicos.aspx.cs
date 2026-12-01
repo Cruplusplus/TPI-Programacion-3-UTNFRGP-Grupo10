@@ -8,7 +8,7 @@ namespace TPINT_GRUPO_10_PR3
 {
     public partial class Medicos : PageBase
     {
-        private readonly NegocioMedico medNeg = new NegocioMedico();
+        private readonly MedicoBLL medNeg = new MedicoBLL();
         private readonly UbicacionBLL ubicacionBll = new UbicacionBLL();
         private readonly PersonaBLL personaBll = new PersonaBLL();
 

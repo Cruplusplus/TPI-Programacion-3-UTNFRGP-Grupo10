@@ -7,7 +7,7 @@ using System.Web;
 
 namespace TPINT_GRUPO_10_PR3.Datos
 {
-    public class DaoUsers
+    public class UsuarioDAL
     {
         private readonly AccesoDatos ds = new AccesoDatos();
 

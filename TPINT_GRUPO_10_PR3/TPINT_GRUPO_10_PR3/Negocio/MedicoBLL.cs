@@ -5,9 +5,9 @@ using TPINT_GRUPO_10_PR3.Entidades;
 
 namespace TPINT_GRUPO_10_PR3.Negocio
 {
-    public class NegocioMedico
+    public class MedicoBLL
     {
-        private readonly DaoMedicos dao = new DaoMedicos();
+        private readonly MedicoDAL dao = new MedicoDAL();
         private readonly PersonaBLL personaBll = new PersonaBLL();
 
         public List<Medico> Listar(string filtro = "", int idEspecialidad = 0, int dia = -1)

@@ -17,7 +17,7 @@ namespace TPINT_GRUPO_10_PR3.Web.Base
             {
                 if (Session["IdRol"] == null && !string.IsNullOrEmpty(NombreUsuarioLogueado))
                 {
-                    NegocioUser negUser = new NegocioUser();
+                    UsuarioBLL negUser = new UsuarioBLL();
                     int rolObtenido = negUser.obtenerRolPorNombre(NombreUsuarioLogueado);
                     Session["IdRol"] = rolObtenido;
                 }

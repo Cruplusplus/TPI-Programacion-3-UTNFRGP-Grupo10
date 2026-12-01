@@ -4,7 +4,7 @@ using TPINT_GRUPO_10_PR3.Entidades;
 
 namespace TPINT_GRUPO_10_PR3.Datos
 {
-    public class DaoMedicos
+    public class MedicoDAL
     {
         private readonly AccesoDatos datos = new AccesoDatos();
 
