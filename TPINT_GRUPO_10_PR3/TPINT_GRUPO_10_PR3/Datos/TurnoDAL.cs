@@ -533,7 +533,13 @@ namespace TPINT_GRUPO_10_PR3.Datos
                     "t.IdTurno, " +
                     "t.FechaTurno AS Fecha, " +
                     "CONVERT(VARCHAR(5), t.HoraTurno, 108) AS Hora, " +
-                    "perpac.Nombre + ', ' + perpac.Apellido AS Paciente " +
+                    "perpac.Nombre + ', ' + perpac.Apellido AS Paciente, " +
+                    "CASE " +
+                    "  WHEN t.Asistencia IS NULL THEN 'Pendiente' " +
+                    "  WHEN t.Asistencia = 1 THEN 'Presente' " +
+                    "  ELSE 'Ausente' " +
+                    "END AS Estado, " +
+                    "ISNULL(t.Observacion, '') AS Observacion " +
                     "FROM Turno t " +
                     "INNER JOIN Paciente pac ON t.IdPaciente = pac.IdPaciente " +
                     "INNER JOIN Persona perpac ON pac.IdPersona = perpac.IdPersona " +

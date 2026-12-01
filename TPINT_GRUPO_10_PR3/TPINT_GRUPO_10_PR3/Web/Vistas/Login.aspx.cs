@@ -43,7 +43,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
                         Negocio.NegocioMedico negMed = new Negocio.NegocioMedico();
                         int idMedico = negMed.ObtenerIdMedicoPorIdUser(idUser);
                         Session["IdMedico"] = idMedico;
-                        Response.Redirect("~/Web/Vistas/ListadoDeTurnosxMedico.aspx");
+                        Response.Redirect("~/Web/Vistas/ListadoDeTurnosxMedico.aspx", false);
+                        Context.ApplicationInstance.CompleteRequest();
                         return;
                     }
                     else
