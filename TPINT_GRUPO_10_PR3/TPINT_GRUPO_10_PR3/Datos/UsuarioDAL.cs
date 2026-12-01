@@ -11,22 +11,22 @@ namespace TPINT_GRUPO_10_PR3.Datos
     {
         private readonly AccesoDatos ds = new AccesoDatos();
 
-        public DataTable obtenerUsers()
+        public DataTable ObtenerUsuarios()
         {
             string sql = "SELECT * FROM Users";
             return ds.ObtenerTabla("Users", sql);
         }
-        public bool ExisteUser(int IdUser)
+        public bool ExisteUsuario(int idUsuario)
         {
             string sql = "SELECT COUNT(*) FROM Users WHERE IdUser = @IdUser";
             SqlParameter[] parametros =
             {
-                new SqlParameter("@IdUser", IdUser)
+                new SqlParameter("@IdUser", idUsuario)
             };
             DataTable tabla = ds.ObtenerTabla("Users", sql, parametros);
             return Convert.ToInt32(tabla.Rows[0][0]) > 0;
         }
-        public DataTable obtenerUserPorNombre(string nombreUsuario)
+        public DataTable ObtenerUsuarioPorNombre(string nombreUsuario)
         {
             string sql = "SELECT * FROM Users WHERE NombreUser = @NombreUser";
             SqlParameter[] parametros =
@@ -36,19 +36,19 @@ namespace TPINT_GRUPO_10_PR3.Datos
             return ds.ObtenerTabla("Users", sql, parametros);
         }
 
-        public bool modificarUser(int IdUser, string nombreUsuario, int idRol)
+        public bool ModificarUsuario(int idUsuario, string nombreUsuario, int idRol)
         {
             string sql = "UPDATE Users SET NombreUser = @NombreUser, IdRol = @IdRol WHERE IdUser = @IdUser";
             SqlParameter[] parametros =
             {
-                new SqlParameter("@IdUser", IdUser),
+                new SqlParameter("@IdUser", idUsuario),
                 new SqlParameter("@NombreUser", nombreUsuario),
                 new SqlParameter("@IdRol", idRol)
             };
             return ds.EjecutarComando(sql, parametros) > 0;
         }
 
-        public bool existeNombreUser(string nombreUsuario)
+        public bool ExisteNombreUsuario(string nombreUsuario)
         {
             string sql = "SELECT COUNT(*) FROM Users WHERE NombreUser = @NombreUser";
             SqlParameter[] parametros =
@@ -59,7 +59,7 @@ namespace TPINT_GRUPO_10_PR3.Datos
             return Convert.ToInt32(tabla.Rows[0][0]) > 0;
         }
 
-        public DataTable obtenerPassword(string nombreUsuario)
+        public DataTable ObtenerPassword(string nombreUsuario)
         {
             string sql = "SELECT Passwords FROM Users WHERE NombreUser = @NombreUser";
             SqlParameter[] parametros =
@@ -69,9 +69,9 @@ namespace TPINT_GRUPO_10_PR3.Datos
             return ds.ObtenerTabla("Users", sql, parametros);
         }
 
-        public bool modificarPassword(string nombreUsuario, string nuevaPassword)
+        public bool ModificarPassword(string nombreUsuario, string nuevaPassword)
         {
-            if (obtenerUserPorNombre(nombreUsuario).Rows.Count == 0)
+            if (ObtenerUsuarioPorNombre(nombreUsuario).Rows.Count == 0)
             {
                 throw new Exception("El usuario no existe.");
             }
@@ -84,7 +84,7 @@ namespace TPINT_GRUPO_10_PR3.Datos
             };
             return ds.EjecutarComando(sql, parametros) > 0;
         }
-        public DataTable obtenerIdPorNombre(string nombreUsuario)
+        public DataTable ObtenerIdPorNombre(string nombreUsuario)
         {
             string sql = "SELECT IdUser FROM Users WHERE NombreUser = @NombreUser";
             SqlParameter[] parametros =
@@ -93,7 +93,7 @@ namespace TPINT_GRUPO_10_PR3.Datos
             };
             return ds.ObtenerTabla("Users", sql, parametros);
         }
-        public int obtenerRolPorNombre(string nombreUsuario)
+        public int ObtenerRolPorNombre(string nombreUsuario)
         {
             string sql = "SELECT IdRol FROM Users WHERE NombreUser = @NombreUser";
             SqlParameter[] parametros =
@@ -104,7 +104,7 @@ namespace TPINT_GRUPO_10_PR3.Datos
             if (dt.Rows.Count == 0) return -1;
             return Convert.ToInt32(dt.Rows[0]["IdRol"]);
         }
-        public int obtenerIdMedicoPorIdUser(int idUser)
+        public int ObtenerIdMedicoPorIdUsuario(int idUser)
         {
             string sql = "SELECT IdMedico FROM Medico WHERE IdUser = @IdUser AND EstadoMedico = 1";
             SqlParameter[] parametros =

@@ -88,6 +88,7 @@
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Datos\DaoMedicos.cs" />
     <Compile Include="Datos\PacienteDAL.cs" />
     <Compile Include="Datos\PersonaDAL.cs" />
     <Compile Include="Datos\TurnoDAL.cs" />
@@ -96,6 +97,7 @@
     <Compile Include="Entidades\Localidad.cs" />
     <Compile Include="Entidades\Paciente.cs" />
     <Compile Include="Entidades\Provincia.cs" />
+    <Compile Include="Negocio\NegocioMedico.cs" />
     <Compile Include="Negocio\PacienteBLL.cs" />
     <Compile Include="Negocio\PersonaBLL.cs" />
     <Compile Include="Negocio\UbicacionBLL.cs" />

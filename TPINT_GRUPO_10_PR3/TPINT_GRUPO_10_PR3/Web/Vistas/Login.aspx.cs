@@ -22,15 +22,15 @@ namespace TPINT_GRUPO_10_PR3.Vistas
             string nombreUsuario = txtUsername.Value;
             string password = txtPassword.Value;
             Negocio.UsuarioBLL negocioUser = new Negocio.UsuarioBLL();
-            int idUser = negocioUser.obtenerIdPorNombre(nombreUsuario);
-            if (negocioUser.existeUser(idUser))
+            int idUser = negocioUser.ObtenerIdPorNombre(nombreUsuario);
+            if (negocioUser.ExisteUsuario(idUser))
             {
                 if (negocioUser.ValidarUsuario(nombreUsuario, password))
                 {
                     Session["NombreUser"] = nombreUsuario;
                     Session["IdUser"] = idUser;
 
-                    int rol = negocioUser.obtenerRolPorNombre(nombreUsuario);
+                    int rol = negocioUser.ObtenerRolPorNombre(nombreUsuario);
                     Session["IdRol"] = rol;
 
                     if (rol == 0)

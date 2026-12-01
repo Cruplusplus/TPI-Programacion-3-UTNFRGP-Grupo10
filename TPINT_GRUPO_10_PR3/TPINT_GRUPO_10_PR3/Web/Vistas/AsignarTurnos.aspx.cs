@@ -33,7 +33,6 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         private void CargarEspecialidades()
         {
             ddlEspecialidad.Items.Clear();
-            ddlEspecialidad.Items.Add(new ListItem("Seleccione una especialidad", ""));
 
             var especialidades = negocioMedico.ListarEspecialidades();
             ddlEspecialidad.DataSource = especialidades;
@@ -64,7 +63,6 @@ namespace TPINT_GRUPO_10_PR3.Vistas
             if (!int.TryParse(ddlEspecialidad.SelectedValue, out int idEspecialidad))
                 return;
 
-            // Ajusta el filtro segun como exponga la especialidad tu clase Medico
             List<Medico> medicos = negocioMedico.Listar("", idEspecialidad)
                 
                 .ToList();
@@ -84,7 +82,7 @@ namespace TPINT_GRUPO_10_PR3.Vistas
             if (!int.TryParse(ddlMedico.SelectedValue, out int idMedico))
                 return;
 
-            Medico medico = negocioMedico.Listar().FirstOrDefault(m => m.IdMedico == idMedico);
+            Medico medico = negocioMedico.ObtenerPorId(idMedico);
             if (medico == null || medico.Horarios == null || medico.Horarios.Count == 0)
                 return;
 

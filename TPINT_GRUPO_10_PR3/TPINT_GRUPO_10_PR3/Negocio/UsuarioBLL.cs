@@ -11,7 +11,7 @@ namespace TPINT_GRUPO_10_PR3.Negocio
     {
         public bool ValidarUsuario(string nombreUsuario, string password)
         {
-            DataTable tabla = new UsuarioDAL().obtenerUserPorNombre(nombreUsuario);
+            DataTable tabla = new UsuarioDAL().ObtenerUsuarioPorNombre(nombreUsuario);
             if (tabla.Rows.Count == 0)
             {
                 return false;
@@ -26,31 +26,31 @@ namespace TPINT_GRUPO_10_PR3.Negocio
         public bool Recovery(string nombreUsuario, string password)
         {
             UsuarioDAL usuarioDal = new UsuarioDAL();
-            if(usuarioDal.modificarPassword(nombreUsuario, password))
+            if(usuarioDal.ModificarPassword(nombreUsuario, password))
             {
                 return true;
             }
             return false;
         }
-        public int obtenerIdPorNombre(string nombreUsuario)
+        public int ObtenerIdPorNombre(string nombreUsuario)
         {
             UsuarioDAL usuarioDal = new UsuarioDAL();
-            return Convert.ToInt32(usuarioDal.obtenerIdPorNombre(nombreUsuario).Rows[0]["IdUser"]);
+            return Convert.ToInt32(usuarioDal.ObtenerIdPorNombre(nombreUsuario).Rows[0]["IdUser"]);
         }
-        public int obtenerRolPorNombre(string nombreUsuario)
+        public int ObtenerRolPorNombre(string nombreUsuario)
         {
             UsuarioDAL usuarioDal = new UsuarioDAL();
-            return usuarioDal.obtenerRolPorNombre(nombreUsuario);
+            return usuarioDal.ObtenerRolPorNombre(nombreUsuario);
         }
-        public bool existeUser(int IdUser)
+        public bool ExisteUsuario(int idUsuario)
         {
             UsuarioDAL usuarioDal = new UsuarioDAL();
-            return usuarioDal.ExisteUser(IdUser);
+            return usuarioDal.ExisteUsuario(idUsuario);
         }
-        public int obtenerIdMedicoPorIdUser(int IdUser)
+        public int ObtenerIdMedicoPorIdUsuario(int idUsuario)
         {
             UsuarioDAL usuarioDal = new UsuarioDAL();
-            return usuarioDal.obtenerIdMedicoPorIdUser(IdUser);
+            return usuarioDal.ObtenerIdMedicoPorIdUsuario(idUsuario);
         }
     }
 }
