@@ -2,7 +2,7 @@
 using System.Web.UI;
 using TPINT_GRUPO_10_PR3.Negocio;
 
-namespace TPINT_GRUPO_10_PR3
+namespace TPINT_GRUPO_10_PR3.Web.Base
 {
     public class PageBase : Page
     {
@@ -32,7 +32,7 @@ namespace TPINT_GRUPO_10_PR3
 
             if (string.IsNullOrEmpty(NombreUsuarioLogueado))
             {
-                Response.Redirect("~/Vistas/Login.aspx", false);
+                Response.Redirect("~/Web/Vistas/Login.aspx", false);
                 return;
             }
         }
@@ -41,13 +41,13 @@ namespace TPINT_GRUPO_10_PR3
         {
             if (string.IsNullOrEmpty(NombreUsuarioLogueado))
             {
-                Response.Redirect("~/Vistas/Login.aspx", false);
+                Response.Redirect("~/Web/Vistas/Login.aspx", false);
                 return;
             }
 
             if (RolUsuarioLogueado != idRolPermitido)
             {
-                Response.Redirect("~/Vistas/Login.aspx", false);
+                Response.Redirect("~/Web/Vistas/Login.aspx", false);
                 return;
             }
         }

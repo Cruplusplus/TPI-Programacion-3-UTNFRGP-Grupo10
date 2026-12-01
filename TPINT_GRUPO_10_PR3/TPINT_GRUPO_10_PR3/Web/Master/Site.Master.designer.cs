@@ -7,7 +7,7 @@
 // </generado automaticamente>
 //------------------------------------------------------------------------------
 
-namespace TPINT_GRUPO_10_PR3
+namespace TPINT_GRUPO_10_PR3.Web.Master
 {
 
 

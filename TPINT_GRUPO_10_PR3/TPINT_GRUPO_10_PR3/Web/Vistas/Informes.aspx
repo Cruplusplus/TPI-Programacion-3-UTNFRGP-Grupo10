@@ -1,7 +1,7 @@
-﻿<%@ Page Title="Informes y Estadisticas" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Informes.aspx.cs" Inherits="TPINT_GRUPO_10_PR3.Vistas.Informes" %>
+﻿<%@ Page Title="Informes y Estadisticas" Language="C#" MasterPageFile="~/Web/Master/Site.Master" AutoEventWireup="true" CodeBehind="Informes.aspx.cs" Inherits="TPINT_GRUPO_10_PR3.Vistas.Informes" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <link href="../Css/Informes.css" rel="stylesheet" type="text/css" />
+    <link href="../../Assets/Css/Informes.css" rel="stylesheet" type="text/css" />
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">

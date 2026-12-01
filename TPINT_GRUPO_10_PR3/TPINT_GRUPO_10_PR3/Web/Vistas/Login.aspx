@@ -6,7 +6,7 @@
 <head runat="server">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
     <title>Login</title>
-    <link href="../Css/Login.css" rel="stylesheet" type="text/css" runat="server" />
+    <link href="../../Assets/Css/Login.css" rel="stylesheet" type="text/css" runat="server" />
 </head>
 <body>
     <form id="form1" runat="server">
@@ -27,7 +27,7 @@
                     <br />
                     <asp:RequiredFieldValidator ID="rfvPassword" runat="server" ControlToValidate="txtPassword" ErrorMessage="Debe completar la contraseña para poder iniciar sesion"></asp:RequiredFieldValidator>
                     <br />
-                    <asp:LinkButton ID="lbtnRecovery" runat="server" PostBackUrl="~/Vistas/Recovery.aspx" CssClass="link-volver" CausesValidation="false">¿Olvidaste tu contraseña?</asp:LinkButton>
+                    <asp:LinkButton ID="lbtnRecovery" runat="server" PostBackUrl="~/Web/Vistas/Recovery.aspx" CssClass="link-volver" CausesValidation="false">¿Olvidaste tu contraseña?</asp:LinkButton>
                 </div>
 
                 <div>

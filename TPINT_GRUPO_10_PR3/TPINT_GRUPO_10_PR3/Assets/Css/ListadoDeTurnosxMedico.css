@@ -1,0 +1,122 @@
+/* Listado de Turnos por Medico */
+.turnos-medico-wrapper {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+.turnos-medico-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 24px;
+}
+
+.turnos-medico-card h2 {
+    margin-top: 0;
+    color: #2c3e50;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+.medico-info-banner {
+    background: #f8f9fa;
+    border-radius: 6px;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #e9ecef;
+}
+
+.medico-info-banner label {
+    font-weight: 600;
+    color: #495057;
+    margin: 0;
+}
+
+.medico-nombre-valor {
+    color: #2c3e50;
+    font-size: 1.1em;
+    font-weight: 500;
+}
+
+.tabla-turnos-container {
+    overflow-x: auto;
+}
+
+.tabla-turnos {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95em;
+}
+
+.tabla-turnos th {
+    background: #3498db;
+    color: white;
+    padding: 12px 10px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.tabla-turnos td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #e9ecef;
+    vertical-align: middle;
+}
+
+.tabla-turnos tr:hover td {
+    background: #f8f9fa;
+}
+
+.tabla-turnos .input-observacion {
+    width: 100%;
+    min-width: 200px;
+    padding: 6px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.tabla-turnos .input-observacion:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+.btn-asistencia {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85em;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-presente {
+    background: #27ae60;
+    color: white;
+}
+
+.btn-presente:hover {
+    background: #219a52;
+}
+
+.btn-ausente {
+    background: #e74c3c;
+    color: white;
+}
+
+.btn-ausente:hover {
+    background: #c0392b;
+}
+
+.tabla-vacia td {
+    text-align: center;
+    padding: 40px 20px;
+    color: #6c757d;
+    font-style: italic;
+}

@@ -6,7 +6,7 @@
 <head runat="server">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
     <title>Recuperar contraseña</title>
-    <link href="../Css/Recovery.css" rel="stylesheet" type="text/css" runat="server" />
+    <link href="../../Assets/Css/Recovery.css" rel="stylesheet" type="text/css" runat="server" />
 </head>
 <body>
     <form id="form1" runat="server">
@@ -31,7 +31,7 @@
                 <asp:Button ID="btnRecuperar" runat="server" Text="Cambiar contraseña" CssClass="btn-login" OnClick="btnRecuperar_Click" />
                 <asp:Label ID="lblMensaje" runat="server" CssClass="mensaje" />
 
-                <asp:HyperLink ID="hlVolver" runat="server" NavigateUrl="~/Vistas/Login.aspx" CssClass="link-volver">Volver al login</asp:HyperLink>
+                <asp:HyperLink ID="hlVolver" runat="server" NavigateUrl="~/Web/Vistas/Login.aspx" CssClass="link-volver">Volver al login</asp:HyperLink>
             </section>
         </div>
     </form>

@@ -1,4 +1,5 @@
 ﻿using System;
+using TPINT_GRUPO_10_PR3.Web.Base;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -33,12 +34,12 @@ namespace TPINT_GRUPO_10_PR3.Vistas
 
                     if (rol == 0)
                     {
-                        Response.Redirect("~/Vistas/ABMLMedicos.aspx"); 
+                        Response.Redirect("~/Web/Vistas/ABMLMedicos.aspx");
                         return;
                     }
                     else if (rol == 1)
                     {
-                        Response.Redirect("~/Vistas/ListadoDeTurnosxMedico.aspx"); 
+                        Response.Redirect("~/Web/Vistas/ListadoDeTurnosxMedico.aspx");
                         return;
                     }
                     else
@@ -55,7 +56,7 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         }
         protected void lbtnRecovery_Click(object sender, EventArgs e)
         {
-            Response.Redirect("~/Vistas/Recovery.aspx");
+            Response.Redirect("~/Web/Vistas/Recovery.aspx");
         }
     }
 }

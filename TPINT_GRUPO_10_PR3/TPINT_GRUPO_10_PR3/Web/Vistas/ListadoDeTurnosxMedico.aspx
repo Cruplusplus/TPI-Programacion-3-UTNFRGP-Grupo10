@@ -1,8 +1,8 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" MasterPageFile="~/Site.Master" CodeBehind="ListadoDeTurnosxMedico.aspx.cs" Inherits="TPINT_GRUPO_10_PR3.Vistas.ListadoTurnosXMedico" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" MasterPageFile="~/Web/Master/Site.Master" CodeBehind="ListadoDeTurnosxMedico.aspx.cs" Inherits="TPINT_GRUPO_10_PR3.Vistas.ListadoTurnosXMedico" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <title>Listado de Turnos por Medico</title>
-    <link href="../Estilos/ListadoDeTurnosxMedico.css" rel="stylesheet" type="text/css" />
+    <link href="../../Assets/Css/ListadoDeTurnosxMedico.css" rel="stylesheet" type="text/css" />
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">

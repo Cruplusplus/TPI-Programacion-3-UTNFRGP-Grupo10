@@ -6,7 +6,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using TPINT_GRUPO_10_PR3.Entidades;
 
-namespace TPINT_GRUPO_10_PR3
+namespace TPINT_GRUPO_10_PR3.Web.Master
 {
     public partial class Site : System.Web.UI.MasterPage
     {
@@ -29,7 +29,7 @@ namespace TPINT_GRUPO_10_PR3
             }
             else
             {
-                Response.Redirect("~/Vistas/Login.aspx", false);
+                Response.Redirect("~/Web/Vistas/Login.aspx", false);
                 return;
             }
         }
@@ -38,7 +38,7 @@ namespace TPINT_GRUPO_10_PR3
         {
             Session.Clear();
             Session.Abandon();
-            Response.Redirect("~/Vistas/Login.aspx", false);
+            Response.Redirect("~/Web/Vistas/Login.aspx", false);
             return;
         }
     }

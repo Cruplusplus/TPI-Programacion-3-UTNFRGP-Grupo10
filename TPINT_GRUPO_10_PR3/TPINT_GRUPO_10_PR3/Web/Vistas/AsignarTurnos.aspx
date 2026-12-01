@@ -1,7 +1,7 @@
-﻿<%@ Page Title="Asignar Turnos" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="AsignarTurnos.aspx.cs" Inherits="TPINT_GRUPO_10_PR3.Vistas.AsignarTurnos" %>
+﻿<%@ Page Title="Asignar Turnos" Language="C#" MasterPageFile="~/Web/Master/Site.Master" AutoEventWireup="true" CodeBehind="AsignarTurnos.aspx.cs" Inherits="TPINT_GRUPO_10_PR3.Vistas.AsignarTurnos" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <link href="../Css/AsignarTurnos.css" rel="stylesheet" type="text/css" />
+    <link href="../../Assets/Css/AsignarTurnos.css" rel="stylesheet" type="text/css" />
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
