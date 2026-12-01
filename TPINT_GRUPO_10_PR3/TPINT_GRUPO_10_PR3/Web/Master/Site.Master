@@ -1,0 +1,39 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="TPINT_GRUPO_10_PR3.Web.Master.Site" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>Clinica Medica - UTN</title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+        <link href="~/Assets/Css/Variables.css" rel="stylesheet" type="text/css" runat="server" /> 
+        <link href="~/Assets/Css/Site.css" rel="stylesheet" type="text/css" runat="server" /> 
+</head>
+<body>
+    <form id="form1" runat="server">
+        <header>
+            <h1>Clinica Medica UTN</h1>
+            <div class="user-info">
+                <span>Bienvenido, <asp:Label ID="lblUsuarioLogueado" runat="server" Font-Bold="true" /></span>
+                <asp:Button ID="btnCerrarSesion" runat="server" Text="Cerrar Sesion" OnClick="btnCerrarSesion_Click" CssClass="btn-logout" CausesValidation="false" />
+            </div>
+        </header>
+
+        <nav>
+            <asp:HyperLink ID="hlPacientes" runat="server" NavigateUrl="~/Web/Vistas/ABMLPacientes.aspx">Gestion de Pacientes</asp:HyperLink>
+            <asp:HyperLink ID="hlMedicos" runat="server" NavigateUrl="~/Web/Vistas/ABMLMedicos.aspx">Gestion de Medicos</asp:HyperLink>
+            <asp:HyperLink ID="hlTurnos" runat="server" NavigateUrl="~/Web/Vistas/AsignarTurnos.aspx">Asignacion de Turnos</asp:HyperLink>
+            <asp:HyperLink ID="hlListadoTurnos" runat="server" NavigateUrl="~/Web/Vistas/ListarTurnos.aspx">Listado de Turnos</asp:HyperLink>
+            <asp:HyperLink ID="hlInformes" runat="server" NavigateUrl="~/Web/Vistas/Informes.aspx">Reportes e Informes</asp:HyperLink>
+            <asp:HyperLink ID="hlListadoDeTurnosMedicos" runat="server" NavigateUrl="~/Web/Vistas/ListadoDeTurnosxMedico.aspx">Listado de Turnos por medico</asp:HyperLink>
+        </nav>
+
+        <main>
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </main>
+
+    </form>
+</html>

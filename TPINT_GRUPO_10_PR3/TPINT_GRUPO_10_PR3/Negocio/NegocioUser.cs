@@ -16,14 +16,11 @@ namespace TPINT_GRUPO_10_PR3.Negocio
             {
                 return false;
             }
-
             string passwordBD = tabla.Rows[0]["Passwords"].ToString();
-
             if (password == passwordBD)
             {
                 return true;
             }
-
             return false;
         }
         public bool Recovery(string nombreUsuario, string password)

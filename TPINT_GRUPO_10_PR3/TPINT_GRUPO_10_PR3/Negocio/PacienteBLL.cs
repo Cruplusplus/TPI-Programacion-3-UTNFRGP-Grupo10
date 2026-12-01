@@ -37,7 +37,7 @@ namespace TPINT_GRUPO_10_PR3.Negocio
         {
             if (string.IsNullOrWhiteSpace(dni))
             {
-                throw new Exception("El DNI del paciente a eliminar no es válido.");
+                throw new Exception("El DNI del paciente a eliminar no es valido.");
             }
 
             pacienteDal.EliminarPorDni(dni);
@@ -73,12 +73,12 @@ namespace TPINT_GRUPO_10_PR3.Negocio
         private void ValidarDatosPaciente(Paciente p, bool esAlta)
         {
             if (p == null)
-                throw new Exception("Los datos del paciente son inválidos.");
+                throw new Exception("Los datos del paciente son invalidos.");
 
             if (esAlta)
             {
                 if (string.IsNullOrWhiteSpace(p.Dni) || p.Dni.Length < 7 || p.Dni.Length > 8 || !p.Dni.All(char.IsDigit))
-                    throw new Exception("El DNI debe contener entre 7 y 8 dígitos numéricos.");
+                    throw new Exception("El DNI debe contener entre 7 y 8 digitos numericos.");
             }
 
             if (string.IsNullOrWhiteSpace(p.Nombre))
@@ -88,25 +88,25 @@ namespace TPINT_GRUPO_10_PR3.Negocio
                 throw new Exception("Debe ingresar el apellido del paciente.");
 
             if (p.Sexo != 'M' && p.Sexo != 'F' && p.Sexo != 'X')
-                throw new Exception("Debe seleccionar un sexo válido.");
+                throw new Exception("Debe seleccionar un sexo valido.");
 
             if (string.IsNullOrWhiteSpace(p.Nacionalidad))
                 throw new Exception("Debe ingresar la nacionalidad.");
 
             if (p.FechaNacimiento == DateTime.MinValue || p.FechaNacimiento > DateTime.Today)
-                throw new Exception("La fecha de nacimiento no es válida.");
+                throw new Exception("La fecha de nacimiento no es valida.");
 
             if (string.IsNullOrWhiteSpace(p.Direccion))
-                throw new Exception("Debe ingresar la dirección.");
+                throw new Exception("Debe ingresar la direccion.");
 
             if (p.IdLocalidad <= 0)
                 throw new Exception("Debe seleccionar una provincia y una localidad.");
 
             if (string.IsNullOrWhiteSpace(p.CorreoElectronico) || !p.CorreoElectronico.Contains("@"))
-                throw new Exception("Debe ingresar un correo electrónico válido.");
+                throw new Exception("Debe ingresar un correo electronico valido.");
 
             if (string.IsNullOrWhiteSpace(p.Telefono))
-                throw new Exception("Debe ingresar un teléfono de contacto.");
+                throw new Exception("Debe ingresar un telefono de contacto.");
         }
     }
 }
