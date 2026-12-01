@@ -32,11 +32,11 @@ namespace TPINT_GRUPO_10_PR3.Vistas
                 ddlMedicos.DataTextField = "NombreCompleto";
                 ddlMedicos.DataValueField = "IdMedico";
                 ddlMedicos.DataBind();
-                ddlMedicos.Items.Insert(0, new ListItem("Seleccione un médico", "0"));
+                ddlMedicos.Items.Insert(0, new ListItem("Seleccione un medico", "0"));
             }
             catch (Exception ex)
             {
-                MostrarMensaje(lblMensajeMed, "Error al cargar médicos: " + ex.Message, false);
+                MostrarMensaje(lblMensajeMed, "Error al cargar medicos: " + ex.Message, false);
             }
         }
 
@@ -74,7 +74,7 @@ namespace TPINT_GRUPO_10_PR3.Vistas
 
                     if (total == 0)
                     {
-                        MostrarMensaje(lblMensajeGen, "No se encontraron turnos en el período seleccionado.", false);
+                        MostrarMensaje(lblMensajeGen, "No se encontraron turnos en el periodo seleccionado.", false);
                         return;
                     }
 
@@ -94,12 +94,12 @@ namespace TPINT_GRUPO_10_PR3.Vistas
                 }
                 else
                 {
-                    MostrarMensaje(lblMensajeGen, "No se encontraron turnos en el período seleccionado.", false);
+                    MostrarMensaje(lblMensajeGen, "No se encontraron turnos en el periodo seleccionado.", false);
                 }
             }
             catch (Exception ex)
             {
-                MostrarMensaje(lblMensajeGen, "Ocurrió un error al generar el informe: " + ex.Message, false);
+                MostrarMensaje(lblMensajeGen, "Ocurrio un error al generar el informe: " + ex.Message, false);
             }
         }
 
@@ -109,7 +109,7 @@ namespace TPINT_GRUPO_10_PR3.Vistas
 
             if (ddlMedicos.SelectedValue == "0" || string.IsNullOrEmpty(ddlMedicos.SelectedValue))
             {
-                MostrarMensaje(lblMensajeMed, "Debe seleccionar un médico.", false);
+                MostrarMensaje(lblMensajeMed, "Debe seleccionar un medico.", false);
                 return;
             }
 
@@ -144,7 +144,7 @@ namespace TPINT_GRUPO_10_PR3.Vistas
 
                     if (total == 0)
                     {
-                        MostrarMensaje(lblMensajeMed, "No se encontraron turnos para el médico en el período seleccionado.", false);
+                        MostrarMensaje(lblMensajeMed, "No se encontraron turnos para el medico en el periodo seleccionado.", false);
                         return;
                     }
 
@@ -160,16 +160,16 @@ namespace TPINT_GRUPO_10_PR3.Vistas
                     lblAusentesMed.Text = $"Ausentes: {ausentes} ({porcAusentes:0.##}%)";
                     lblPendientesMed.Text = $"Pendientes: {pendientes} ({porcPendientes:0.##}%)";
 
-                    MostrarMensaje(lblMensajeMed, "Informe por médico generado correctamente.", true);
+                    MostrarMensaje(lblMensajeMed, "Informe por medico generado correctamente.", true);
                 }
                 else
                 {
-                    MostrarMensaje(lblMensajeMed, "No se encontraron turnos para el médico en el período seleccionado.", false);
+                    MostrarMensaje(lblMensajeMed, "No se encontraron turnos para el medico en el periodo seleccionado.", false);
                 }
             }
             catch (Exception ex)
             {
-                MostrarMensaje(lblMensajeMed, "Ocurrió un error al generar el informe: " + ex.Message, false);
+                MostrarMensaje(lblMensajeMed, "Ocurrio un error al generar el informe: " + ex.Message, false);
             }
         }
 

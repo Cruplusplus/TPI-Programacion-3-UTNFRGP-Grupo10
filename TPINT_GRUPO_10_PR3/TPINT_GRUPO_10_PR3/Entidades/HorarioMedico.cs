@@ -23,10 +23,10 @@ namespace TPINT_GRUPO_10_PR3.Entidades
                     case DayOfWeek.Sunday: return "Domingo";
                     case DayOfWeek.Monday: return "Lunes";
                     case DayOfWeek.Tuesday: return "Martes";
-                    case DayOfWeek.Wednesday: return "Miércoles";
+                    case DayOfWeek.Wednesday: return "Miercoles";
                     case DayOfWeek.Thursday: return "Jueves";
                     case DayOfWeek.Friday: return "Viernes";
-                    case DayOfWeek.Saturday: return "Sábado";
+                    case DayOfWeek.Saturday: return "Sabado";
                     default: return string.Empty;
                 }
             }

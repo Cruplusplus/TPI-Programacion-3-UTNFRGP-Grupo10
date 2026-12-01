@@ -2,14 +2,14 @@
     /* Paleta Principal Pastel */
     --color-header-bg: #3B6989; /* Azul pastel sobrio para el encabezado */
     --color-header-text: #FFFFFF;
-    --color-nav-bg: #E8F1F5; /* Celeste pastel muy claro para la navegación */
-    --color-nav-link: #2B4C65; /* Azul oscuro para texto de menú */
+    --color-nav-bg: #E8F1F5; /* Celeste pastel muy claro para la navegacion */
+    --color-nav-link: #2B4C65; /* Azul oscuro para texto de menu */
     --color-nav-link-hover: #1A3043;
     /* Superficies y Fondos */
     --color-bg-main: #F4F7F9; /* Fondo general de la pantalla */
     --color-bg-card: #FFFFFF; /* Fondo de contenedores y formularios */
     --color-border: #D0DCE5; /* Bordes suaves de tablas y tarjetas */
-    /* Tipografía */
+    /* Tipografia */
     --color-text-main: #2C3E50; /* Gris oscuro suave (mejor contraste que negro puro) */
     --color-text-muted: #7F8C8D;
     /* Acciones y Estados Pastel */

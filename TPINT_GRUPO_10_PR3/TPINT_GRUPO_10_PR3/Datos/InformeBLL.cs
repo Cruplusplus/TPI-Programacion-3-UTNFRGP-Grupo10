@@ -33,7 +33,7 @@ namespace TPINT_GRUPO_10_PR3.Datos
         {
             if (idMedico <= 0)
             {
-                throw new ArgumentException("Debe seleccionar un médico.");
+                throw new ArgumentException("Debe seleccionar un medico.");
             }
             ValidarRangoFechas(fechaDesde, fechaHasta);
             return _informeDAL.ObtenerAsistenciaPorMedico(idMedico, fechaDesde, fechaHasta);

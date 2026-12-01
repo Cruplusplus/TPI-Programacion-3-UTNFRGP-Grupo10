@@ -42,7 +42,7 @@
                     <asp:TextBox ID="txtFechaNac" runat="server" CssClass="form-control" TextMode="Date"></asp:TextBox>
                 </div>
                 <div class="form-group">
-                    <label>Dirección</label>
+                    <label>Direccion</label>
                     <asp:TextBox ID="txtDireccion" runat="server" CssClass="form-control" placeholder="Calle y altura"></asp:TextBox>
                 </div>
                 <div class="form-group">
@@ -56,11 +56,11 @@
                     </asp:DropDownList>
                 </div>
                 <div class="form-group">
-                    <label>Correo Electrónico</label>
+                    <label>Correo Electronico</label>
                     <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control" TextMode="Email" placeholder="correo@ejemplo.com"></asp:TextBox>
                 </div>
                 <div class="form-group">
-                    <label>Teléfono</label>
+                    <label>Telefono</label>
                     <asp:TextBox ID="txtTelefono" runat="server" CssClass="form-control" placeholder="Ej: 11-1234-5678"></asp:TextBox>
                 </div>
             </div>
@@ -110,7 +110,7 @@
                         <asp:BoundField DataField="Nombre" HeaderText="Nombre" />
                         <asp:BoundField DataField="Sexo" HeaderText="Sexo" />
                         <asp:BoundField DataField="FechaNacimiento" HeaderText="Nacimiento" DataFormatString="{0:dd/MM/yyyy}" />
-                        <asp:BoundField DataField="Telefono" HeaderText="Teléfono" />
+                        <asp:BoundField DataField="Telefono" HeaderText="Telefono" />
                         <asp:BoundField DataField="Email" HeaderText="Email" />
                         <asp:BoundField DataField="Provincia" HeaderText="Provincia" />
                         <asp:BoundField DataField="Localidad" HeaderText="Localidad" />

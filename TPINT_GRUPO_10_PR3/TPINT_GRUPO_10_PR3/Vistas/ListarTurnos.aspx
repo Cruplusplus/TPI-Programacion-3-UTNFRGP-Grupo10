@@ -12,7 +12,7 @@
              <!-- Filtros -->
             <div class="filter-bar-horizontal">
                 <div class="filter-group">
-                    <label>Búsqueda (Paciente):</label>
+                    <label>Busqueda (Paciente):</label>
                     <asp:TextBox ID="txtBusqueda" runat="server" CssClass="form-control" Placeholder="Apellido o Nombre"></asp:TextBox>
                 </div>
 

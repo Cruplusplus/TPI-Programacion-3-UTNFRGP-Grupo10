@@ -63,7 +63,7 @@ namespace TPINT_GRUPO_10_PR3.Vistas
             if (!int.TryParse(ddlEspecialidad.SelectedValue, out int idEspecialidad))
                 return;
 
-            // Ajustá el filtro según cómo exponga la especialidad tu clase Medico
+            // Ajusta el filtro segun como exponga la especialidad tu clase Medico
             List<Medico> medicos = negocioMedico.Listar("", idEspecialidad)
                 
                 .ToList();
@@ -98,7 +98,7 @@ namespace TPINT_GRUPO_10_PR3.Vistas
             CultureInfo culturaEs = new CultureInfo("es-AR");
             int agregadas = 0;
 
-            // Busca los próximos 30 días calendario que coinciden con los días activos del médico
+            // Busca los proximos 30 dias calendario que coinciden con los dias activos del medico
             for (int i = 0; i <= 30 && agregadas < 15; i++)
             {
                 DateTime fechaCandidata = DateTime.Today.AddDays(i);
@@ -196,7 +196,7 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         private void LimpiarCascadaDesdeMedico()
         {
             ddlMedico.Items.Clear();
-            ddlMedico.Items.Add(new ListItem("Seleccione un médico", ""));
+            ddlMedico.Items.Add(new ListItem("Seleccione un medico", ""));
             LimpiarFechaYHora();
         }
 

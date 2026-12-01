@@ -13,7 +13,7 @@ namespace TPINT_GRUPO_10_PR3.Datos
         public void Agregar(Turno turno)
         {
             if (turno == null)
-                throw new ArgumentException("Los datos del turno son inválidos.");
+                throw new ArgumentException("Los datos del turno son invalidos.");
 
             try
             {
@@ -55,7 +55,7 @@ namespace TPINT_GRUPO_10_PR3.Datos
                 datos.CerrarConexion();
 
                 if (!horarioValido)
-                    throw new InvalidOperationException("La hora seleccionada no corresponde a un bloque de 1 hora válido dentro del horario del médico.");
+                    throw new InvalidOperationException("La hora seleccionada no corresponde a un bloque de 1 hora valido dentro del horario del medico.");
 
                 datos.SetearConsulta(
                     "SELECT COUNT(1) FROM Paciente pac " +
@@ -69,7 +69,7 @@ namespace TPINT_GRUPO_10_PR3.Datos
                 datos.SetearParametro("@Estado", turno.EstadoTurno);
 
                 if (datos.EjecutarScalar() == 0)
-                    throw new InvalidOperationException("El paciente seleccionado no está activo o no existe.");
+                    throw new InvalidOperationException("El paciente seleccionado no esta activo o no existe.");
 
                 datos.SetearConsulta(
                     "SELECT COUNT(1) FROM Turno " +
@@ -83,7 +83,7 @@ namespace TPINT_GRUPO_10_PR3.Datos
                 datos.SetearParametro("@Hora", turno.HoraTurno);
 
                 if (datos.EjecutarScalar() > 0)
-                    throw new InvalidOperationException("El médico ya tiene un turno asignado en ese día y horario.");
+                    throw new InvalidOperationException("El medico ya tiene un turno asignado en ese dia y horario.");
 
                 datos.SetearConsulta(
                     "INSERT INTO Turno " +

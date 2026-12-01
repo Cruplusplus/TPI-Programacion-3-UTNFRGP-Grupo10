@@ -24,7 +24,7 @@ namespace TPINT_GRUPO_10_PR3.Negocio
             );
 
             if (!horariosDisponibles.Contains(turno.HoraTurno))
-                throw new InvalidOperationException("El horario seleccionado no está disponible.");
+                throw new InvalidOperationException("El horario seleccionado no esta disponible.");
 
             datos.Agregar(turno);
         }
@@ -32,7 +32,7 @@ namespace TPINT_GRUPO_10_PR3.Negocio
         public List<TimeSpan> ObtenerHorariosDisponibles(int idMedico, DateTime fecha)
         {
             if (idMedico <= 0)
-                throw new ArgumentException("El médico seleccionado no es válido.");
+                throw new ArgumentException("El medico seleccionado no es valido.");
 
             if (fecha == DateTime.MinValue || fecha.Date < DateTime.Today)
                 return new List<TimeSpan>();
@@ -43,7 +43,7 @@ namespace TPINT_GRUPO_10_PR3.Negocio
         public bool ExisteTurno(int idMedico, DateTime fecha, TimeSpan hora)
         {
             if (idMedico <= 0)
-                throw new ArgumentException("El médico seleccionado no es válido.");
+                throw new ArgumentException("El medico seleccionado no es valido.");
 
             return datos.ExisteTurno(idMedico, fecha, hora);
         }
@@ -72,7 +72,7 @@ namespace TPINT_GRUPO_10_PR3.Negocio
 
             if (idTurno <= 0)
             {
-                mensaje = "El turno seleccionado no es válido.";
+                mensaje = "El turno seleccionado no es valido.";
                 return false;
             }
 
@@ -80,13 +80,13 @@ namespace TPINT_GRUPO_10_PR3.Negocio
 
             if (asistencia == true && string.IsNullOrWhiteSpace(obsLimpia))
             {
-                mensaje = "Debe ingresar una observación para los pacientes marcados como Presente.";
+                mensaje = "Debe ingresar una observacion para los pacientes marcados como Presente.";
                 return false;
             }
 
             if (obsLimpia != null && obsLimpia.Length > 100)
             {
-                mensaje = "La observación no puede superar los 100 caracteres.";
+                mensaje = "La observacion no puede superar los 100 caracteres.";
                 return false;
             }
 
@@ -103,7 +103,7 @@ namespace TPINT_GRUPO_10_PR3.Negocio
 
             if (idTurno <= 0)
             {
-                mensaje = "El turno seleccionado no es válido.";
+                mensaje = "El turno seleccionado no es valido.";
                 return false;
             }
 
@@ -120,16 +120,16 @@ namespace TPINT_GRUPO_10_PR3.Negocio
                 throw new ArgumentException("El turno no puede ser nulo.");
 
             if (turno.IdMedico <= 0)
-                throw new ArgumentException("Debe seleccionar un médico.");
+                throw new ArgumentException("Debe seleccionar un medico.");
 
             if (turno.IdPaciente <= 0)
                 throw new ArgumentException("Debe seleccionar un paciente.");
 
             if (turno.FechaTurno == DateTime.MinValue)
-                throw new ArgumentException("Debe ingresar una fecha válida.");
+                throw new ArgumentException("Debe ingresar una fecha valida.");
 
             if (turno.HoraTurno < TimeSpan.Zero || turno.HoraTurno >= TimeSpan.FromDays(1))
-                throw new ArgumentException("La hora ingresada no es válida.");
+                throw new ArgumentException("La hora ingresada no es valida.");
         }
 
         // Metodos  agregados para ListarTurnos.aspx
@@ -149,7 +149,7 @@ namespace TPINT_GRUPO_10_PR3.Negocio
 
             if (idTurno <= 0)
             {
-                mensaje = "El turno seleccionado no es válido.";
+                mensaje = "El turno seleccionado no es valido.";
                 return false;
             }
 
@@ -157,7 +157,7 @@ namespace TPINT_GRUPO_10_PR3.Negocio
 
             if (obsLimpia != null && obsLimpia.Length > 100)
             {
-                mensaje = "La observación no puede superar los 100 caracteres.";
+                mensaje = "La observacion no puede superar los 100 caracteres.";
                 return false;
             }
 

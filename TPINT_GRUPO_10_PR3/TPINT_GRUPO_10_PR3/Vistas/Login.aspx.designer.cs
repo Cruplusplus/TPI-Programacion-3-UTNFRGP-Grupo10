@@ -1,10 +1,10 @@
 ﻿//------------------------------------------------------------------------------
-// <generado automáticamente>
-//     Este código fue generado por una herramienta.
+// <generado automaticamente>
+//     Este codigo fue generado por una herramienta.
 //
-//     Los cambios en este archivo podrían causar un comportamiento incorrecto y se perderán si
-//     se vuelve a generar el código. 
-// </generado automáticamente>
+//     Los cambios en este archivo podrian causar un comportamiento incorrecto y se perderan si
+//     se vuelve a generar el codigo. 
+// </generado automaticamente>
 //------------------------------------------------------------------------------
 
 namespace TPINT_GRUPO_10_PR3.Vistas
@@ -18,8 +18,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control form1.
         /// </summary>
         /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// Campo generado automaticamente.
+        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlForm form1;
 
@@ -27,8 +27,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control txtUsername.
         /// </summary>
         /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// Campo generado automaticamente.
+        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlInputText txtUsername;
 
@@ -36,8 +36,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control rfvUser.
         /// </summary>
         /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// Campo generado automaticamente.
+        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvUser;
 
@@ -45,8 +45,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control txtPassword.
         /// </summary>
         /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// Campo generado automaticamente.
+        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlInputPassword txtPassword;
 
@@ -54,8 +54,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control rfvPassword.
         /// </summary>
         /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// Campo generado automaticamente.
+        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvPassword;
 
@@ -63,8 +63,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control lbtnRecovery.
         /// </summary>
         /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// Campo generado automaticamente.
+        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton lbtnRecovery;
 
@@ -72,8 +72,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control btnLogin.
         /// </summary>
         /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// Campo generado automaticamente.
+        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlInputSubmit btnLogin;
     }

@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Informes y Estadísticas" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Informes.aspx.cs" Inherits="TPINT_GRUPO_10_PR3.Vistas.Informes" %>
+﻿<%@ Page Title="Informes y Estadisticas" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Informes.aspx.cs" Inherits="TPINT_GRUPO_10_PR3.Vistas.Informes" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link href="../Css/Informes.css" rel="stylesheet" type="text/css" />
@@ -10,7 +10,7 @@
         <!-- 1. INFORME DE ASISTENCIA GENERAL -->
         <section class="informe-card">
             <h3>Informe de asistencia general</h3>
-            <p class="informe-subtitulo">Consulta las estadísticas generales de asistencia durante un período determinado.</p>
+            <p class="informe-subtitulo">Consulta las estadisticas generales de asistencia durante un periodo determinado.</p>
 
             <div class="informe-filtros-row">
                 <div class="filtro-campo">
@@ -51,12 +51,12 @@
 
         <!-- 2. INFORME DE ASISTENCIA POR MÉDICO -->
         <section class="informe-card">
-            <h3>Informe de asistencia por médico</h3>
-            <p class="informe-subtitulo">Consulta las estadísticas de asistencia de un profesional en particular.</p>
+            <h3>Informe de asistencia por medico</h3>
+            <p class="informe-subtitulo">Consulta las estadisticas de asistencia de un profesional en particular.</p>
 
             <div class="informe-filtros-row">
                 <div class="filtro-campo filtro-medico">
-                    <label for="<%= ddlMedicos.ClientID %>">Médico:</label>
+                    <label for="<%= ddlMedicos.ClientID %>">Medico:</label>
                     <asp:DropDownList ID="ddlMedicos" runat="server" CssClass="filtro-input">
                     </asp:DropDownList>
                 </div>

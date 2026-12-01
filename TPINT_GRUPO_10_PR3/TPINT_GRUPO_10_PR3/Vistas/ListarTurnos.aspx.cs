@@ -56,8 +56,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
                 e.CommandName != "ActualizarTurno")
                 return;
 
-            // Cuando hay paginación, Container.DataItemIndex puede ser >= 5 si no se ajusta por página,
-            // por eso tomamos el índice dentro de la página actual:
+            // Cuando hay paginacion, Container.DataItemIndex puede ser >= 5 si no se ajusta por pagina,
+            // por eso tomamos el indice dentro de la pagina actual:
             int indexGlobal = Convert.ToInt32(e.CommandArgument);
             int indexFilaPagina = indexGlobal % GridViewListado.PageSize;
 

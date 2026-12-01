@@ -6,7 +6,7 @@
 
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
     <div class="Asignaciones-container"> 
-        <h2>Asignación de Turnos</h2>
+        <h2>Asignacion de Turnos</h2>
         <!-- FORMULARIO DE ASIGNACIÓN -->
         <section class="card">
             <h3><asp:Label ID="lblTituloForm" runat="server" Text="Registrar Nuevo Turno"></asp:Label></h3>
@@ -21,9 +21,9 @@
                 </div>
                     
                 <div class="form-group">
-                    <label>Médico:</label>
+                    <label>Medico:</label>
                     <asp:DropDownList ID="ddlMedico" runat="server" CssClass="form-control" AutoPostBack="true" OnSelectedIndexChanged="ddlMedico_SelectedIndexChanged">
-                      <asp:ListItem Text="Seleccione un médico" Value="" />
+                      <asp:ListItem Text="Seleccione un medico" Value="" />
                      </asp:DropDownList>
                     <asp:RequiredFieldValidator ID="rfvMedico" runat="server" ControlToValidate="ddlMedico" InitialValue=""  ForeColor="Red" ValidationGroup="GrupoTurno">*</asp:RequiredFieldValidator>
                 </div>

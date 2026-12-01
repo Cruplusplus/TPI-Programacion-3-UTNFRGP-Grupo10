@@ -18,7 +18,7 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         {
             if (txtUsuario.Text.Trim() == "" || txtNueva.Text == "" || txtRepetir.Text == "")
             {
-                lblMensaje.Text = "Completá todos los campos.";
+                lblMensaje.Text = "Completa todos los campos.";
                 return;
             }
 

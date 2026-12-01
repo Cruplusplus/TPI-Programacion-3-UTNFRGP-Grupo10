@@ -12,7 +12,7 @@
     <form id="form1" runat="server">
         <div class="login-wrapper">
             <section class="login-card">
-                <h2>Iniciar Sesión</h2>
+                <h2>Iniciar Sesion</h2>
 
                 <div class="campo">
                     <label for="txtUsername">Usuario</label>
@@ -31,7 +31,7 @@
                 </div>
 
                 <div>
-                    <input type="submit" id="btnLogin" value="Iniciar Sesión" runat="server" class="btn-login" OnServerClick="btnLogin_Click" />
+                    <input type="submit" id="btnLogin" value="Iniciar Sesion" runat="server" class="btn-login" OnServerClick="btnLogin_Click" />
                 </div>
             </section>
         </div>

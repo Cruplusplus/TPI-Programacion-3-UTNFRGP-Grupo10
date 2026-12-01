@@ -201,9 +201,9 @@ namespace TPINT_GRUPO_10_PR3
             if (pac == null) return;
 
             ViewState["IdPacienteEditar"] = pac.IdPersona;
-            lblTituloForm.Text = "Modificación de Paciente - DNI " + pac.Dni;
+            lblTituloForm.Text = "Modificacion de Paciente - DNI " + pac.Dni;
             btnGuardar.Text = "Guardar Cambios";
-            btnGuardar.OnClientClick = "return confirm('¿Está seguro que desea guardar los cambios realizados?');";
+            btnGuardar.OnClientClick = "return confirm('¿Esta seguro que desea guardar los cambios realizados?');";
 
             txtDni.Text = pac.Dni;
             txtDni.Enabled = false;

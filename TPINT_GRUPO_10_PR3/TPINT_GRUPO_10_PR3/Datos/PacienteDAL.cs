@@ -91,7 +91,7 @@ namespace TPINT_GRUPO_10_PR3.Datos
             {
                 datos.IniciarTransaccion();
 
-                // Baja lógica en Paciente (EstadoPaciente = 0) y en Persona (Estado = 0)
+                // Baja logica en Paciente (EstadoPaciente = 0) y en Persona (Estado = 0)
                 datos.SetearConsulta("UPDATE Paciente SET EstadoPaciente = 0 " +
                                      "WHERE IdPersona = (SELECT IdPersona FROM Persona WHERE Dni = @Dni)");
                 datos.SetearParametro("@Dni", dni.Trim());

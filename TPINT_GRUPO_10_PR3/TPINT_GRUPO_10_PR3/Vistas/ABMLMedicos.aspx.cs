@@ -91,8 +91,95 @@ namespace TPINT_GRUPO_10_PR3
             }
         }
 
+        // ==================== VALIDACIONES SERVIDOR ====================
+
+        protected void cvLegajoUnico_ServerValidate(object source, ServerValidateEventArgs args)
+        {
+            if (ViewState["IdMedicoEditar"] != null) 
+            { 
+                args.IsValid = true; 
+                return; 
+            }
+            
+            args.IsValid = !medNeg.ExisteLegajo(args.Value.Trim());
+        }
+
+        protected void cvDniUnico_ServerValidate(object source, ServerValidateEventArgs args)
+        {
+            if (ViewState["IdMedicoEditar"] != null) 
+            { 
+                args.IsValid = true; 
+                return; 
+            }
+            
+            args.IsValid = !medNeg.ExisteDni(args.Value.Trim());
+        }
+
+        protected void cvUsuarioUnico_ServerValidate(object source, ServerValidateEventArgs args)
+        {
+            if (ViewState["IdMedicoEditar"] != null) 
+            { 
+                args.IsValid = true; 
+                return; 
+            }
+            
+            args.IsValid = !medNeg.ExisteNombreUsuario(args.Value.Trim());
+        }
+
+        protected void cvFechaNac_ServerValidate(object source, ServerValidateEventArgs args)
+        {
+            if (DateTime.TryParse(args.Value, out DateTime fecha))
+            {
+                DateTime hoy = DateTime.Today;
+                int edad = hoy.Year - fecha.Year;
+                if (fecha > hoy.AddYears(-edad)) edad--;
+                
+                args.IsValid = (edad >= 21 && fecha <= hoy);
+            }
+            else
+            {
+                args.IsValid = false;
+            }
+        }
+
+        protected void cvDiasAtencion_ServerValidate(object source, ServerValidateEventArgs args)
+        {
+            args.IsValid = false;
+            foreach (ListItem item in cblDiasAtencion.Items)
+            {
+                if (item.Selected)
+                {
+                    args.IsValid = true;
+                    break;
+                }
+            }
+        }
+
+        protected void cvHorario_ServerValidate(object source, ServerValidateEventArgs args)
+        {
+            if (TimeSpan.TryParse(ddlHoraInicio.SelectedValue, out TimeSpan inicio) &&
+                TimeSpan.TryParse(ddlHoraFin.SelectedValue, out TimeSpan fin))
+            {
+                args.IsValid = inicio < fin;
+            }
+            else
+            {
+                args.IsValid = true;
+            }
+        }
+
+        // ==================== GUARDAR ====================
+
         protected void btnGuardar_Click(object sender, EventArgs e)
         {
+            Page.Validate("GrupoMedico");
+            if (!Page.IsValid)
+            {
+                lblMensaje.Text = "Por favor corrija los errores marcados.";
+                lblMensaje.ForeColor = System.Drawing.Color.Red;
+                return;
+            }
+
             try
             {
                 Medico med = ArmarObjetoDesdeFormulario();
@@ -124,17 +211,15 @@ namespace TPINT_GRUPO_10_PR3
         {
             Medico med = new Medico();
 
-            // Datos de Usuario
             med.Usuario.NombreUsuario = txtUsuario.Text.Trim();
             med.Usuario.Password = txtContrasenia.Text;
-            med.Usuario.Rol.IdRol = 1; // 1 = Medico
+            med.Usuario.Rol.IdRol = 1; 
             med.Usuario.Estado = true;
 
-            // Datos de Persona (heredados en Medico)
             med.Dni = txtDni.Text.Trim();
             med.Nombre = txtNombre.Text.Trim();
             med.Apellido = txtApellido.Text.Trim();
-            med.Sexo = Convert.ToChar(ddlSexo.SelectedValue); // "M", "F" o "X"
+            med.Sexo = Convert.ToChar(ddlSexo.SelectedValue);
             med.Nacionalidad = txtNacionalidad.Text.Trim();
             med.FechaNacimiento = DateTime.Parse(txtFechaNac.Text);
             med.Direccion = txtDireccion.Text.Trim();
@@ -143,12 +228,10 @@ namespace TPINT_GRUPO_10_PR3
             med.Telefono = txtTelefono.Text.Trim();
             med.Estado = true;
 
-            // Datos propios de Medico
-            med.Legajo = txtLegajo.Text.Trim();
+            med.Legajo = txtLegajo.Text.Trim().ToUpper();
             med.Especialidad.IdEspecialidad = int.Parse(ddlEspecialidades.SelectedValue);
             med.EstadoMedico = true;
 
-            // Lista de Horarios
             TimeSpan horaInicio = TimeSpan.Parse(ddlHoraInicio.SelectedValue);
             TimeSpan horaFin = TimeSpan.Parse(ddlHoraFin.SelectedValue);
 
@@ -207,9 +290,8 @@ namespace TPINT_GRUPO_10_PR3
             ViewState["IdMedicoEditar"] = med.IdPersona;
             lblTituloForm.Text = "Editando Medico - Legajo " + med.Legajo;
             btnGuardar.Text = "Guardar Cambios";
-            btnGuardar.OnClientClick = "if (Page_ClientValidate('GrupoMedico')) { return confirm('Esta seguro que desea guardar los cambios realizados?'); } return false;";
+            btnGuardar.OnClientClick = "if (Page_ClientValidate('GrupoMedico')) { return confirm('¿Esta seguro que desea guardar los cambios realizados?'); } return false;";
 
-            // Bloqueamos campos unicos no editables
             txtLegajo.Text = med.Legajo;
             txtLegajo.Enabled = false;
             txtDni.Text = med.Dni;
@@ -217,7 +299,6 @@ namespace TPINT_GRUPO_10_PR3
             txtUsuario.Text = med.Usuario.NombreUsuario;
             txtUsuario.Enabled = false;
 
-            // En edicion la clave nueva es opcional
             rfvPass.Enabled = false;
 
             txtNombre.Text = med.Nombre;
@@ -236,7 +317,6 @@ namespace TPINT_GRUPO_10_PR3
             txtTelefono.Text = med.Telefono;
             ddlEspecialidades.SelectedValue = med.Especialidad.IdEspecialidad.ToString();
 
-            // Marcamos dias y horas actuales
             foreach (ListItem item in cblDiasAtencion.Items)
             {
                 item.Selected = false;
@@ -330,7 +410,7 @@ namespace TPINT_GRUPO_10_PR3
                 Button btnEliminar = e.Row.Cells[10].Controls[0] as Button;
                 if (btnEliminar != null)
                 {
-                    btnEliminar.OnClientClick = "return confirm('Esta seguro que desea dar de baja a este medico?');";
+                    btnEliminar.OnClientClick = "return confirm('¿Esta seguro que desea dar de baja a este medico?');";
                 }
             }
         }

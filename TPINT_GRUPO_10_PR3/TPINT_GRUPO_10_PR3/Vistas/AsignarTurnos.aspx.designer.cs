@@ -1,10 +1,10 @@
 ﻿//------------------------------------------------------------------------------
-// <generado automáticamente>
-//     Este código fue generado por una herramienta.
+// <generado automaticamente>
+//     Este codigo fue generado por una herramienta.
 //
-//     Los cambios en este archivo podrían causar un comportamiento incorrecto y se perderán si
-//     se vuelve a generar el código. 
-// </generado automáticamente>
+//     Los cambios en este archivo podrian causar un comportamiento incorrecto y se perderan si
+//     se vuelve a generar el codigo. 
+// </generado automaticamente>
 //------------------------------------------------------------------------------
 
 namespace TPINT_GRUPO_10_PR3.Vistas
@@ -18,8 +18,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control lblTituloForm.
         /// </summary>
         /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// Campo generado automaticamente.
+        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblTituloForm;
 
@@ -27,8 +27,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control ddlEspecialidad.
         /// </summary>
         /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// Campo generado automaticamente.
+        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlEspecialidad;
 
@@ -36,8 +36,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control rfvEspecialidad.
         /// </summary>
         /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// Campo generado automaticamente.
+        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvEspecialidad;
 
@@ -45,8 +45,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control ddlMedico.
         /// </summary>
         /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// Campo generado automaticamente.
+        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlMedico;
 
@@ -54,8 +54,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control rfvMedico.
         /// </summary>
         /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// Campo generado automaticamente.
+        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvMedico;
 
@@ -63,8 +63,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control ddlFecha.
         /// </summary>
         /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// Campo generado automaticamente.
+        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlFecha;
 
@@ -72,8 +72,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control rfvFecha.
         /// </summary>
         /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// Campo generado automaticamente.
+        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvFecha;
 
@@ -81,8 +81,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control ddlHorario.
         /// </summary>
         /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// Campo generado automaticamente.
+        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlHorario;
 
@@ -90,8 +90,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control rfvHorario.
         /// </summary>
         /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// Campo generado automaticamente.
+        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvHorario;
 
@@ -99,8 +99,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control ddlPaciente.
         /// </summary>
         /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// Campo generado automaticamente.
+        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlPaciente;
 
@@ -108,8 +108,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control rfvPaciente.
         /// </summary>
         /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// Campo generado automaticamente.
+        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvPaciente;
 
@@ -117,8 +117,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control btnAsignarTurno.
         /// </summary>
         /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// Campo generado automaticamente.
+        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnAsignarTurno;
 
@@ -126,8 +126,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control lblMensaje.
         /// </summary>
         /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// Campo generado automaticamente.
+        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblMensaje;
     }
