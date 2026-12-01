@@ -57,19 +57,55 @@ namespace TPINT_GRUPO_10_PR3.Datos
                 if (!horarioValido)
                     throw new InvalidOperationException("La hora seleccionada no corresponde a un bloque de 1 hora valido dentro del horario del medico.");
 
-                datos.SetearConsulta(
-                    "SELECT COUNT(1) FROM Paciente pac " +
+                     datos.SetearConsulta(
+                    "SELECT TOP 1 Pac.IdPaciente " +
+                    "FROM Paciente pac " + 
                     "INNER JOIN Persona p ON pac.IdPersona = p.IdPersona " +
                     "WHERE pac.IdPaciente = @IdPaciente " +
                     "AND pac.EstadoPaciente = @EstadoPaciente " +
+                    "AND p.Estado = @Estado " +
+                    "ORDER BY CASE WHEN pac.IdPaciente = @IdPaciente THEN 0 ELSE 1 END");
+
+                    datos.SetearParametro("@IdPaciente", turno.IdPaciente);
+                    datos.SetearParametro("@EstadoPaciente", true);
+                    datos.SetearParametro("@Estado", turno.Estado);
+
+                    datos.EjecutarLectura();
+
+                    int idPacienteReal = 0;
+                if (datos.Lector.Read())
+                    {
+                    idPacienteReal = (int)datos.Lector["IdPaciente"];
+                    }
+
+                    datos.CerrarConexion();
+
+                if (idPacienteReal == 0)
+                    {
+                    datos.SetearConsulta(
+                    "SELECT TOP 1 pac.IdPaciente " +
+                    "FROM Paciente pac " +
+                    "INNER JOIN Persona p ON pac.IdPersona = p.IdPersona " +
+                    "WHERE pac.IdPersona = @IdPaciente " +
+                    "AND pac.EstadoPaciente = @EstadoPaciente " +
                     "AND p.Estado = @Estado");
 
-                datos.SetearParametro("@IdPaciente", turno.IdPaciente);
-                datos.SetearParametro("@EstadoPaciente", true);
-                datos.SetearParametro("@Estado", turno.EstadoTurno);
+                    datos.SetearParametro("@IdPaciente", turno.IdPaciente);
+                    datos.SetearParametro("@EstadoPaciente", true);
+                    datos.SetearParametro("@Estado", turno.Estado);
 
-                if (datos.EjecutarScalar() == 0)
-                    throw new InvalidOperationException("El paciente seleccionado no esta activo o no existe.");
+                    datos.EjecutarLectura();
+
+                 if (datos.Lector.Read())
+                    {
+                    idPacienteReal = (int)datos.Lector["IdPaciente"];
+                     }
+
+                    datos.CerrarConexion();
+                    }
+
+                if (idPacienteReal <= 0)
+                    throw new InvalidOperationException("El paciente seleccionado no está activo o no existe.");
 
                 datos.SetearConsulta(
                     "SELECT COUNT(1) FROM Turno " +
@@ -92,7 +128,7 @@ namespace TPINT_GRUPO_10_PR3.Datos
                     "(@IdMedico, @IdPaciente, @FechaTurno, @HoraTurno, NULL, @Observacion, 1)");
 
                 datos.SetearParametro("@IdMedico", turno.IdMedico);
-                datos.SetearParametro("@IdPaciente", turno.IdPaciente);
+                datos.SetearParametro("@IdPaciente",  idPacienteReal);
                 datos.SetearParametro("@FechaTurno", turno.FechaTurno.Date);
                 datos.SetearParametro("@HoraTurno", turno.HoraTurno);
                 datos.SetearParametro("@Observacion",
