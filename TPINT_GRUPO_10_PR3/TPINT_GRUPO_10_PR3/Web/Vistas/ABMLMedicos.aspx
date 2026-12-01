@@ -188,6 +188,7 @@
 
             <!-- Acciones -->
             <div class="form-actions">
+                <asp:ValidationSummary ID="vsMedico" runat="server" ValidationGroup="GrupoMedico" ForeColor="Red" />
                 <asp:Button ID="btnGuardar" runat="server" Text="Guardar Médico" CssClass="btn btn-primary" OnClick="btnGuardar_Click" ValidationGroup="GrupoMedico" />
                 <asp:Button ID="btnLimpiar" runat="server" Text="Limpiar" CssClass="btn btn-secondary" CausesValidation="false" OnClick="btnLimpiar_Click" />
                 <asp:Label ID="lblMensaje" runat="server" CssClass="mensaje-feedback"></asp:Label>

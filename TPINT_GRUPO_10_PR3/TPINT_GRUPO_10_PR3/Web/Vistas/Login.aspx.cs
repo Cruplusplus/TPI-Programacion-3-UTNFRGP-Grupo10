@@ -7,6 +7,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using TPINT_GRUPO_10_PR3.Entidades;
+using TPINT_GRUPO_10_PR3.Datos;
 
 namespace TPINT_GRUPO_10_PR3.Vistas
 {
@@ -39,6 +40,9 @@ namespace TPINT_GRUPO_10_PR3.Vistas
                     }
                     else if (rol == 1)
                     {
+                        Negocio.NegocioMedico negMed = new Negocio.NegocioMedico();
+                        int idMedico = negMed.ObtenerIdMedicoPorIdUser(idUser);
+                        Session["IdMedico"] = idMedico;
                         Response.Redirect("~/Web/Vistas/ListadoDeTurnosxMedico.aspx");
                         return;
                     }

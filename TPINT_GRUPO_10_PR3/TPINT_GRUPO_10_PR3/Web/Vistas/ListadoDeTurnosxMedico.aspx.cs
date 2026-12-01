@@ -1,8 +1,6 @@
 ﻿using System;
 using TPINT_GRUPO_10_PR3.Web.Base;
-using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Data;
 using System.Linq;
 using System.Web;

@@ -292,5 +292,12 @@ namespace TPINT_GRUPO_10_PR3.Negocio
                     throw new Exception("La hora de inicio debe ser anterior a la hora de fin.");
             }
         }
+        public int ObtenerIdMedicoPorIdUser(int idUser)
+        {
+            if (idUser <= 0)
+                return 0;
+
+            return dao.ObtenerIdMedicoPorIdUser(idUser);
+        }
     }
 }

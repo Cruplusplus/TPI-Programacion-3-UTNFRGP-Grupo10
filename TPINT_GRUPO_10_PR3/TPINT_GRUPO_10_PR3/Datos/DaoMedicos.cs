@@ -503,5 +503,19 @@ namespace TPINT_GRUPO_10_PR3.Datos
                 datos.CerrarConexion();
             }
         }
+
+        public int ObtenerIdMedicoPorIdUser(int idUser)
+        {
+            try
+            {
+                datos.SetearConsulta("SELECT IdMedico FROM Medico WHERE IdUser = @IdUser");
+                datos.SetearParametro("@IdUser", idUser);
+                return datos.EjecutarScalar();
+            }
+            finally
+            {
+                datos.CerrarConexion();
+            }
+        }
     }
 }
