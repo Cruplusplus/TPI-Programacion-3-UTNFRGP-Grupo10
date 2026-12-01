@@ -160,6 +160,10 @@ namespace TPINT_GRUPO_10_PR3.Datos
                 datos.SetearParametro("@IdMedico", idMedico);
                 datos.EjecutarAccion();
 
+                datos.SetearConsulta("UPDATE Persona SET Estado = 0 WHERE IdPersona = @IdMedico");
+                datos.SetearParametro("@IdMedico", idMedico);
+                datos.EjecutarAccion();
+
                 datos.SetearConsulta("UPDATE HorarioMedico SET EstadoHorario = 0 WHERE IdMedico = @IdMedico");
                 datos.SetearParametro("@IdMedico", idMedico);
                 datos.EjecutarAccion();
@@ -496,6 +500,20 @@ namespace TPINT_GRUPO_10_PR3.Datos
             {
                 datos.SetearConsulta("SELECT IdProvincia FROM Localidad WHERE IdLocalidad = @IdLocalidad");
                 datos.SetearParametro("@IdLocalidad", idLocalidad);
+                return datos.EjecutarScalar();
+            }
+            finally
+            {
+                datos.CerrarConexion();
+            }
+        }
+
+        public int ObtenerIdMedicoPorIdUser(int idUser)
+        {
+            try
+            {
+                datos.SetearConsulta("SELECT IdMedico FROM Medico WHERE EstadoMedico = 1 AND IdUser = @IdUser");
+                datos.SetearParametro("@IdUser", idUser);
                 return datos.EjecutarScalar();
             }
             finally

@@ -1,10 +1,10 @@
 ﻿//------------------------------------------------------------------------------
-// <generado automaticamente>
-//     Este codigo fue generado por una herramienta.
+// <generado automáticamente>
+//     Este código fue generado por una herramienta.
 //
-//     Los cambios en este archivo podrian causar un comportamiento incorrecto y se perderan si
-//     se vuelve a generar el codigo. 
-// </generado automaticamente>
+//     Los cambios en este archivo podrían causar un comportamiento incorrecto y se perderán si
+//     se vuelve a generar el código. 
+// </generado automáticamente>
 //------------------------------------------------------------------------------
 
 namespace TPINT_GRUPO_10_PR3.Vistas
@@ -18,17 +18,26 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control LblTitulo.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label LblTitulo;
+
+        /// <summary>
+        /// Control pnlFiltroTurnos.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlFiltroTurnos;
 
         /// <summary>
         /// Control txtBusqueda.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtBusqueda;
 
@@ -36,8 +45,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control ddlFiltroEstado.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlFiltroEstado;
 
@@ -45,8 +54,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control txtFechaDesde.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtFechaDesde;
 
@@ -54,8 +63,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control txtFechaHasta.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtFechaHasta;
 
@@ -63,8 +72,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control BtnFiltro.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button BtnFiltro;
 
@@ -72,8 +81,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control btnMostrarTodos.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnMostrarTodos;
 
@@ -81,8 +90,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control lblMensaje.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblMensaje;
 
@@ -90,8 +99,8 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         /// Control GridViewListado.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.GridView GridViewListado;
     }
