@@ -223,7 +223,8 @@
 
             <div class="table-responsive">
                 <asp:GridView ID="GridViewMedicos" runat="server" AutoGenerateColumns="False" AllowPaging="True" PageSize="5"
-                    CssClass="grid-medicos" OnPageIndexChanging="GridViewMedicos_PageIndexChanging" OnRowCommand="GridViewMedicos_RowCommand"
+                    CssClass="grid-medicos" EmptyDataText="No se encontraron médicos que coincidan con los criterios de búsqueda."
+                    OnPageIndexChanging="GridViewMedicos_PageIndexChanging" OnRowCommand="GridViewMedicos_RowCommand"
                     OnRowDataBound="GridViewMedicos_RowDataBound" DataKeyNames="IdPersona">
                     <Columns>
                         <asp:BoundField DataField="Legajo" HeaderText="Legajo" />

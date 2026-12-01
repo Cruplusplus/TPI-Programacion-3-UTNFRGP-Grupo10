@@ -25,9 +25,13 @@
                         <asp:BoundField DataField="Hora" HeaderText="Hora" />
                         <asp:BoundField DataField="Paciente" HeaderText="Paciente" />
                         <asp:TemplateField HeaderText="Observacion">
-                            <ItemTemplate>
-                                <asp:TextBox ID="txtObservacion" runat="server" Text='<%# Eval("Observacion") %>' CssClass="input-observacion" placeholder="Escribir observacion..." />
-                            </ItemTemplate>
+                        <ItemTemplate>
+                        <asp:TextBox ID="txtObservacion" runat="server" 
+                         Text='<%# Eval("Observacion") %>' 
+                         CssClass="input-observacion" 
+                         placeholder="Escribir observacion..." 
+                         onkeydown="return event.keyCode != 13;" />
+                        </ItemTemplate>
                         </asp:TemplateField>
                         <asp:TemplateField HeaderText="Presente">
                             <ItemTemplate>

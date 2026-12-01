@@ -1,10 +1,10 @@
 ﻿//------------------------------------------------------------------------------
-// <generado automaticamente>
-//     Este codigo fue generado por una herramienta.
+// <generado automáticamente>
+//     Este código fue generado por una herramienta.
 //
-//     Los cambios en este archivo podrian causar un comportamiento incorrecto y se perderan si
-//     se vuelve a generar el codigo. 
-// </generado automaticamente>
+//     Los cambios en este archivo podrían causar un comportamiento incorrecto y se perderán si
+//     se vuelve a generar el código. 
+// </generado automáticamente>
 //------------------------------------------------------------------------------
 
 namespace TPINT_GRUPO_10_PR3.Web.Master
@@ -18,8 +18,8 @@ namespace TPINT_GRUPO_10_PR3.Web.Master
         /// Control head.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ContentPlaceHolder head;
 
@@ -27,8 +27,8 @@ namespace TPINT_GRUPO_10_PR3.Web.Master
         /// Control form1.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlForm form1;
 
@@ -36,8 +36,8 @@ namespace TPINT_GRUPO_10_PR3.Web.Master
         /// Control lblUsuarioLogueado.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblUsuarioLogueado;
 
@@ -45,8 +45,8 @@ namespace TPINT_GRUPO_10_PR3.Web.Master
         /// Control btnCerrarSesion.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCerrarSesion;
 
@@ -54,8 +54,8 @@ namespace TPINT_GRUPO_10_PR3.Web.Master
         /// Control hlPacientes.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink hlPacientes;
 
@@ -63,8 +63,8 @@ namespace TPINT_GRUPO_10_PR3.Web.Master
         /// Control hlMedicos.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink hlMedicos;
 
@@ -72,8 +72,8 @@ namespace TPINT_GRUPO_10_PR3.Web.Master
         /// Control hlTurnos.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink hlTurnos;
 
@@ -81,8 +81,8 @@ namespace TPINT_GRUPO_10_PR3.Web.Master
         /// Control hlListadoTurnos.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink hlListadoTurnos;
 
@@ -90,8 +90,8 @@ namespace TPINT_GRUPO_10_PR3.Web.Master
         /// Control hlInformes.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink hlInformes;
 
@@ -99,8 +99,8 @@ namespace TPINT_GRUPO_10_PR3.Web.Master
         /// Control hlListadoDeTurnosMedicos.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink hlListadoDeTurnosMedicos;
 
@@ -108,8 +108,8 @@ namespace TPINT_GRUPO_10_PR3.Web.Master
         /// Control MainContent.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ContentPlaceHolder MainContent;
     }

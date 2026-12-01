@@ -123,6 +123,7 @@
                 <div class="resultado-caja">
                     <asp:Label ID="lblPendientesMed" runat="server" Text="Pendientes: -"></asp:Label>
                 </div>
+          
             </div>
         </section>
 

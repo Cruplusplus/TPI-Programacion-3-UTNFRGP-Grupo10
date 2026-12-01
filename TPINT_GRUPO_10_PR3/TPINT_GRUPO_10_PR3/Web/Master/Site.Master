@@ -17,7 +17,7 @@
             <h1>Clinica Medica UTN</h1>
             <div class="user-info">
                 <span>Bienvenido, <asp:Label ID="lblUsuarioLogueado" runat="server" Font-Bold="true" /></span>
-                <asp:Button ID="btnCerrarSesion" runat="server" Text="Cerrar Sesion" OnClick="btnCerrarSesion_Click" CssClass="btn-logout" CausesValidation="false" />
+                <asp:Button ID="btnCerrarSesion" runat="server" Text="Cerrar Sesion" OnClick="btnCerrarSesion_Click" CssClass="btn-logout" CausesValidation="false" UseSubmitButton="false"/>
             </div>
         </header>
 
@@ -34,6 +34,6 @@
             <asp:ContentPlaceHolder ID="MainContent" runat="server">
             </asp:ContentPlaceHolder>
         </main>
-
     </form>
+        </body>
 </html>
