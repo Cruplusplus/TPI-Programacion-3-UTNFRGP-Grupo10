@@ -24,13 +24,13 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         protected global::System.Web.UI.WebControls.Label LblTitulo;
 
         /// <summary>
-        /// Control pnlFiltros.
+        /// Control pnlFiltroTurnos.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlFiltros;
+        protected global::System.Web.UI.WebControls.Panel pnlFiltroTurnos;
 
         /// <summary>
         /// Control txtBusqueda.

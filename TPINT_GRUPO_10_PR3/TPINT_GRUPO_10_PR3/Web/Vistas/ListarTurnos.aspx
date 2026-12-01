@@ -37,7 +37,7 @@
                         <asp:TextBox ID="txtFechaHasta" runat="server" CssClass="form-control" TextMode="Date"></asp:TextBox>
                     </div>
 
-               
+               </div>
                 <div class="filter-actions">
                     <asp:Button ID="BtnFiltro" Text="Aplicar Filtros" runat="server" CssClass="btn btn-primary" OnClick="BtnFiltro_Click" />
                     <asp:Button ID="btnMostrarTodos" Text="Mostrar Todos" runat="server" CssClass="btn btn-secondary" OnClick="btnMostrarTodos_Click" CausesValidation="false" />    

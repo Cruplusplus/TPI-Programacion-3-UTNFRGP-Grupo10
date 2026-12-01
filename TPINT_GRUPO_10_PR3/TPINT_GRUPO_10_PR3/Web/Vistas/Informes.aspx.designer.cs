@@ -60,25 +60,25 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         protected global::System.Web.UI.WebControls.Label lblMensajeGen;
 
         /// <summary>
-        /// gvPresentesGen control.
+        /// Control gvPresentesGen.
         /// </summary>
         /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.GridView gvPresentesGen;
 
         /// <summary>
-        /// gvAusentesGen control.
+        /// Control gvAusentesGen.
         /// </summary>
         /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.GridView gvAusentesGen;
 
         /// <summary>
-        /// lblTotalGen control.
+        /// Control lblTotalGen.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
@@ -114,13 +114,13 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         protected global::System.Web.UI.WebControls.Label lblPendientesGen;
 
         /// <summary>
-        /// Control pnlFiltrosMed.
+        /// Control pnlFiltroMed.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlFiltrosMed;
+        protected global::System.Web.UI.WebControls.Panel pnlFiltroMed;
 
         /// <summary>
         /// Control ddlMedicos.

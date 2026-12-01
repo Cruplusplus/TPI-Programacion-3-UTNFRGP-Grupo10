@@ -236,14 +236,17 @@
                         <asp:BoundField DataField="Horario" HeaderText="Horario" />
                         <asp:BoundField DataField="CorreoElectronico" HeaderText="Correo" />
                         <asp:BoundField DataField="Telefono" HeaderText="Teléfono" />
-                        <asp:TemplateField HeaderText="Editar">
-                            <ItemTemplate>
-                                <asp:Button ID="btnEditar" runat="server" Text="Editar" CommandName="EventoEditar" CommandArgument='<%# Container.DataItemIndex %>' CssClass="btn btn-secondary" UseSubmitBehavior="false" />
-                            </ItemTemplate>
-                        </asp:TemplateField>
-                        <asp:TemplateField HeaderText="Eliminar">
-                            <ItemTemplate>
-                                <asp:Button ID="btnEliminar" runat="server" Text="Eliminar" CommandName="EventoEliminar" CommandArgument='<%# Container.DataItemIndex %>' CssClass="btn btn-delete" UseSubmitBehavior="false" />
+                        <asp:TemplateField HeaderText="Acciones">
+                        <ItemTemplate>
+                        <div style="display: flex; gap: 6px; justify-content: center; align-items: center;">
+                        <asp:Button ID="btnEditar" runat="server" Text="Editar" 
+                        CommandName="EventoEditar" CommandArgument='<%# Eval("IdPersona") %>' 
+                        CausesValidation="false" CssClass="btn btn-secondary" />
+                        <asp:Button ID="btnEliminar" runat="server" Text="Eliminar" 
+                        CommandName="EventoEliminar" CommandArgument='<%# Eval("IdPersona") %>' 
+                        CausesValidation="false" CssClass="btn btn-delete" 
+                        OnClientClick="return confirm('¿Está seguro que desea dar de baja a este médico?');" />
+                                </div>
                             </ItemTemplate>
                         </asp:TemplateField>
                     </Columns>
