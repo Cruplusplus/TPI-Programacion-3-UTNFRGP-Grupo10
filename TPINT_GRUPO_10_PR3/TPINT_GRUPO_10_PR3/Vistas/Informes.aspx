@@ -34,6 +34,31 @@
 
             <h4 class="resultados-titulo">Resultados de asistencia</h4>
             <div class="resultados-row">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+    <div>
+        <h4 class="resultados-titulo">Personas Presentes</h4>
+        <asp:GridView ID="gvPresentesGen" runat="server" AutoGenerateColumns="false" CssClass="tabla-informe" GridLines="None"
+            EmptyDataText="Sin pacientes presentes en este período.">
+            <Columns>
+                <asp:BoundField DataField="Dni" HeaderText="DNI" />
+                <asp:BoundField DataField="Paciente" HeaderText="Paciente" />
+                <asp:BoundField DataField="CantidadTurnos" HeaderText="Cant. Turnos" />
+            </Columns>
+        </asp:GridView>
+    </div>
+
+    <div>
+        <h4 class="resultados-titulo">Personas Ausentes</h4>
+        <asp:GridView ID="gvAusentesGen" runat="server" AutoGenerateColumns="false" CssClass="tabla-informe" GridLines="None"
+            EmptyDataText="Sin pacientes ausentes en este período.">
+            <Columns>
+                <asp:BoundField DataField="Dni" HeaderText="DNI" />
+                <asp:BoundField DataField="Paciente" HeaderText="Paciente" />
+                <asp:BoundField DataField="CantidadTurnos" HeaderText="Cant. Turnos" />
+            </Columns>
+        </asp:GridView>
+    </div>
+</div>
                 <div class="resultado-caja">
                     <asp:Label ID="lblTotalGen" runat="server" Text="Total de turnos: -"></asp:Label>
                 </div>

@@ -14,7 +14,7 @@
                 <label>Turnos asignados al médico:</label>
                 <asp:Label ID="lblNombreMedico" runat="server" CssClass="medico-nombre-valor"></asp:Label>
             </div>
-
+            <asp:Label ID="lblMensaje" runat="server" CssClass="mensaje-feedback"></asp:Label>
             <div class="tabla-turnos-container">
                 <asp:GridView ID="GridView1" runat="server" AutoGenerateColumns="false"
                     DataKeyNames="IdTurno" OnRowCommand="GridView1_RowCommand"

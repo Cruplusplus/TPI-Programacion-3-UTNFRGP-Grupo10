@@ -106,5 +106,17 @@ namespace TPINT_GRUPO_10_PR3.Datos
             if (dt.Rows.Count == 0) return -1;
             return Convert.ToInt32(dt.Rows[0]["IdRol"]);
         }
+        public int obtenerIdMedicoPorIdUser(int idUser)
+        {
+            string sql = "SELECT IdMedico FROM Medico WHERE IdUser = @IdUser AND EstadoMedico = 1";
+            SqlParameter[] parametros =
+
+           {
+                new SqlParameter("@IdUser", idUser)
+           };
+            DataTable dt = ds.ObtenerTabla("Medico", sql, parametros);
+            if (dt.Rows.Count == 0) return -1;
+            return Convert.ToInt32(dt.Rows[0]["IdMedico"]);
+        }
     }
 }
