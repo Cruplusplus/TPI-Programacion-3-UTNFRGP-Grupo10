@@ -47,10 +47,5 @@ namespace TPINT_GRUPO_10_PR3.Negocio
             DaoUsers daoUsers = new DaoUsers();
             return daoUsers.ExisteUser(IdUser);
         }
-        public int obtenerIdMedicoPorIdUser(int IdUser)
-        {
-            DaoUsers daoUsers = new DaoUsers();
-            return daoUsers.obtenerIdMedicoPorIdUser(IdUser);
-        }
     }
 }

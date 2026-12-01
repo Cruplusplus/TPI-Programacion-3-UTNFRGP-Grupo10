@@ -38,15 +38,5 @@ namespace TPINT_GRUPO_10_PR3.Datos
             ValidarRangoFechas(fechaDesde, fechaHasta);
             return _informeDAL.ObtenerAsistenciaPorMedico(idMedico, fechaDesde, fechaHasta);
         }
-        public DataTable ObtenerPacientesPresentes (DateTime fechaDesde, DateTime fechaHasta)
-        {
-            ValidarRangoFechas(fechaDesde, fechaHasta);
-            return _informeDAL.ObtenerDetallePacientesAsistencia(fechaDesde, fechaHasta, true);
-        }
-        public DataTable ObtenerPacientesAusentes(DateTime fechaDesde, DateTime fechaHasta)
-        {
-            ValidarRangoFechas(fechaDesde, fechaHasta);
-            return _informeDAL.ObtenerDetallePacientesAsistencia(fechaDesde, fechaHasta, false);
-        }
     }
 }

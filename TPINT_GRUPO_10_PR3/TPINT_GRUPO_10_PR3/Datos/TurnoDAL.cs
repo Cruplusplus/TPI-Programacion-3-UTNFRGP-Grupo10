@@ -529,23 +529,17 @@ namespace TPINT_GRUPO_10_PR3.Datos
             try
             {
                 datos.SetearConsulta(
-            "SELECT " +
-            "t.IdTurno, " +
-            "t.FechaTurno AS Fecha, " +
-            "CONVERT(VARCHAR(5), t.HoraTurno, 108) AS Hora, " +
-            "perpac.Nombre + ', ' + perpac.Apellido AS Paciente, " +
-            "ISNULL(t.Observacion, '') AS Observacion, " +
-            "CASE " +
-            "  WHEN t.Asistencia IS NULL THEN 'Pendiente' " +
-            "  WHEN t.Asistencia = 1 THEN 'Presente' " +
-            "  ELSE 'Ausente' " +
-            "END AS Estado " +
-            "FROM Turno t " +
-            "INNER JOIN Paciente pac ON t.IdPaciente = pac.IdPaciente " +
-            "INNER JOIN Persona perpac ON pac.IdPersona = perpac.IdPersona " +
-            "WHERE t.IdMedico = @IdMedico " +
-            "AND t.EstadoTurno = 1 " +
-            "ORDER BY t.FechaTurno ASC, t.HoraTurno ASC");
+                    "SELECT " +
+                    "t.IdTurno, " +
+                    "t.FechaTurno AS Fecha, " +
+                    "CONVERT(VARCHAR(5), t.HoraTurno, 108) AS Hora, " +
+                    "perpac.Nombre + ', ' + perpac.Apellido AS Paciente " +
+                    "FROM Turno t " +
+                    "INNER JOIN Paciente pac ON t.IdPaciente = pac.IdPaciente " +
+                    "INNER JOIN Persona perpac ON pac.IdPersona = perpac.IdPersona " +
+                    "WHERE t.IdMedico = @IdMedico " +
+                    "AND t.EstadoTurno = 1 " +
+                    "ORDER BY t.FechaTurno ASC, t.HoraTurno ASC");
 
                 datos.SetearParametro("@IdMedico", idMedico);
 

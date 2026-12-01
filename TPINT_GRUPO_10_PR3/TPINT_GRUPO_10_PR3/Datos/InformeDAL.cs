@@ -92,32 +92,5 @@ namespace TPINT_GRUPO_10_PR3.Datos
 
             return _accesoDatos.ObtenerTabla("AsistenciaMedico", sql, parametros);
         }
-        public DataTable ObtenerDetallePacientesAsistencia (DateTime fechaDesde, DateTime fechaHasta, bool presente)
-        {
-            string sql = @"
-            SELECT 
-            per.Dni,
-            (per.Apellido + ', ' + per.Nombre) AS Paciente,
-            COUNT(t.IdTurno) AS CantidadTurnos
-            FROM Turno t
-            INNER JOIN Paciente pac ON t.IdPaciente = pac.IdPaciente
-            INNER JOIN Persona per ON pac.IdPersona = per.IdPersona
-            WHERE t.EstadoTurno = 1
-            AND t.Asistencia = @Asistencia
-            AND t.FechaTurno >= @FechaDesde
-            AND t.FechaTurno <= @FechaHasta
-            GROUP BY per.Dni, per.Apellido, per.Nombre
-            ORDER BY CantidadTurnos DESC, per.Apellido ASC;";
-
-            SqlParameter[] parametros =
-            {
-                new SqlParameter("@Asistencia", SqlDbType.Bit) { Value = presente },
-                new SqlParameter("@FechaDesde", SqlDbType.Date) { Value = fechaDesde.Date },
-                new SqlParameter("@FechaHasta", SqlDbType.Date) { Value = fechaHasta.Date },
-            };
-            return _accesoDatos.ObtenerTabla("DetallePacientes", sql, parametros);
-        }
     }
-
-
 }

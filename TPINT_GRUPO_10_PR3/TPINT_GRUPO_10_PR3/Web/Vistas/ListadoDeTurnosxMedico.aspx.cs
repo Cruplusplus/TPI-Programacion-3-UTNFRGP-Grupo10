@@ -3,6 +3,7 @@ using TPINT_GRUPO_10_PR3.Web.Base;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
@@ -18,16 +19,16 @@ namespace TPINT_GRUPO_10_PR3.Vistas
         private TurnoBLL negocio = new TurnoBLL();
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["IdMedico"] == null)
+            if (!IsPostBack)
             {
-                Response.Redirect("/Vistas/Login.aspx");
-                return;
-            }
+                lblNombreMedico.Text = Session["NombreUser"].ToString();
 
-            if(!IsPostBack)
-            {
-                lblNombreMedico.Text = Session["NombreUser"] != null ? Session["NombreUser"].ToString() : string.Empty;
-                CargarGrilla();
+                int idMedico = Convert.ToInt32(Session["IdMedico"]);
+
+                DataTable dt = negocio.TurnosxMedico(idMedico);
+
+                GridView1.DataSource = dt;
+                GridView1.DataBind();
             }
         }
         private void CargarGrilla()
