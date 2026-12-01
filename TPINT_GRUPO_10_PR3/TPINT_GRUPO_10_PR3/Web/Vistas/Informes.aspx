@@ -12,21 +12,23 @@
             <h3>Informe de asistencia general</h3>
             <p class="informe-subtitulo">Consulta las estadisticas generales de asistencia durante un periodo determinado.</p>
 
-            <div class="informe-filtros-row">
-                <div class="filtro-campo">
-                    <label for="<%= txtFechaDesdeGen.ClientID %>">Fecha Desde:</label>
-                    <asp:TextBox ID="txtFechaDesdeGen" runat="server" TextMode="Date" CssClass="filtro-input"></asp:TextBox>
-                </div>
+            <asp:Panel ID="pnlFiltroGen" runat="server" DefaultButton="btnGenerarGen">
+                <div class="informe-filtros-row">
+                    <div class="filtro-campo">
+                        <label for="<%= txtFechaDesdeGen.ClientID %>">Fecha Desde:</label>
+                        <asp:TextBox ID="txtFechaDesdeGen" runat="server" TextMode="Date" CssClass="filtro-input"></asp:TextBox>
+                    </div>
 
-                <div class="filtro-campo">
-                    <label for="<%= txtFechaHastaGen.ClientID %>">Fecha Hasta:</label>
-                    <asp:TextBox ID="txtFechaHastaGen" runat="server" TextMode="Date" CssClass="filtro-input"></asp:TextBox>
-                </div>
+                    <div class="filtro-campo">
+                        <label for="<%= txtFechaHastaGen.ClientID %>">Fecha Hasta:</label>
+                        <asp:TextBox ID="txtFechaHastaGen" runat="server" TextMode="Date" CssClass="filtro-input"></asp:TextBox>
+                    </div>
 
-                <div class="filtro-btn-col">
-                    <asp:Button ID="btnGenerarGen" runat="server" Text="Generar Informe" CssClass="btn-generar" OnClick="btnGenerarGen_Click" />
+                    <div class="filtro-btn-col">
+                        <asp:Button ID="btnGenerarGen" runat="server" Text="Generar Informe" CssClass="btn-generar" OnClick="btnGenerarGen_Click" />
+                    </div>
                 </div>
-            </div>
+            </asp:Panel>
 
             <asp:Label ID="lblMensajeGen" runat="server" CssClass="informe-mensaje"></asp:Label>
 
@@ -79,27 +81,29 @@
             <h3>Informe de asistencia por medico</h3>
             <p class="informe-subtitulo">Consulta las estadisticas de asistencia de un profesional en particular.</p>
 
-            <div class="informe-filtros-row">
-                <div class="filtro-campo filtro-medico">
-                    <label for="<%= ddlMedicos.ClientID %>">Medico:</label>
-                    <asp:DropDownList ID="ddlMedicos" runat="server" CssClass="filtro-input">
-                    </asp:DropDownList>
-                </div>
+            <asp:Panel ID="pnlFiltroMed" runat="server" DefaultButton="btnGenerarMed">
+                <div class="informe-filtros-row">
+                    <div class="filtro-campo filtro-medico">
+                        <label for="<%= ddlMedicos.ClientID %>">Medico:</label>
+                        <asp:DropDownList ID="ddlMedicos" runat="server" CssClass="filtro-input">
+                        </asp:DropDownList>
+                    </div>
 
-                <div class="filtro-campo">
-                    <label for="<%= txtFechaDesdeMed.ClientID %>">Fecha Desde:</label>
-                    <asp:TextBox ID="txtFechaDesdeMed" runat="server" TextMode="Date" CssClass="filtro-input"></asp:TextBox>
-                </div>
+                    <div class="filtro-campo">
+                        <label for="<%= txtFechaDesdeMed.ClientID %>">Fecha Desde:</label>
+                        <asp:TextBox ID="txtFechaDesdeMed" runat="server" TextMode="Date" CssClass="filtro-input"></asp:TextBox>
+                    </div>
 
-                <div class="filtro-campo">
-                    <label for="<%= txtFechaHastaMed.ClientID %>">Fecha Hasta:</label>
-                    <asp:TextBox ID="txtFechaHastaMed" runat="server" TextMode="Date" CssClass="filtro-input"></asp:TextBox>
-                </div>
+                    <div class="filtro-campo">
+                        <label for="<%= txtFechaHastaMed.ClientID %>">Fecha Hasta:</label>
+                        <asp:TextBox ID="txtFechaHastaMed" runat="server" TextMode="Date" CssClass="filtro-input"></asp:TextBox>
+                    </div>
 
-                <div class="filtro-btn-col">
-                    <asp:Button ID="btnGenerarMed" runat="server" Text="Generar Informe" CssClass="btn-generar" OnClick="btnGenerarMed_Click" />
+                    <div class="filtro-btn-col">
+                        <asp:Button ID="btnGenerarMed" runat="server" Text="Generar Informe" CssClass="btn-generar" OnClick="btnGenerarMed_Click" />
+                    </div>
                 </div>
-            </div>
+            </asp:Panel>
 
             <asp:Label ID="lblMensajeMed" runat="server" CssClass="informe-mensaje"></asp:Label>
 

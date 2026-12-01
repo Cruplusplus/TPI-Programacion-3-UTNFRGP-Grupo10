@@ -234,8 +234,16 @@
                         <asp:BoundField DataField="Horario" HeaderText="Horario" />
                         <asp:BoundField DataField="CorreoElectronico" HeaderText="Correo" />
                         <asp:BoundField DataField="Telefono" HeaderText="Teléfono" />
-                        <asp:ButtonField ButtonType="Button" CommandName="EventoEditar" Text="Editar" ControlStyle-CssClass="btn btn-secondary" />
-                        <asp:ButtonField ButtonType="Button" CommandName="EventoEliminar" Text="Eliminar" ControlStyle-CssClass="btn btn-delete" />
+                        <asp:TemplateField HeaderText="Editar">
+                            <ItemTemplate>
+                                <asp:Button ID="btnEditar" runat="server" Text="Editar" CommandName="EventoEditar" CommandArgument='<%# Container.DataItemIndex %>' CssClass="btn btn-secondary" UseSubmitBehavior="false" />
+                            </ItemTemplate>
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="Eliminar">
+                            <ItemTemplate>
+                                <asp:Button ID="btnEliminar" runat="server" Text="Eliminar" CommandName="EventoEliminar" CommandArgument='<%# Container.DataItemIndex %>' CssClass="btn btn-delete" UseSubmitBehavior="false" />
+                            </ItemTemplate>
+                        </asp:TemplateField>
                     </Columns>
                     <PagerStyle CssClass="grid-pager" />
                 </asp:GridView>
