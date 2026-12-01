@@ -29,8 +29,16 @@
                                 <asp:TextBox ID="txtObservacion" runat="server" Text='<%# Eval("Observacion") %>' CssClass="input-observacion" placeholder="Escribir observacion..." />
                             </ItemTemplate>
                         </asp:TemplateField>
-                        <asp:ButtonField ButtonType="Button" Text="Presente" CommandName="Presente" ControlStyle-CssClass="btn-asistencia btn-presente" />
-                        <asp:ButtonField ButtonType="Button" Text="Ausente" CommandName="Ausente" ControlStyle-CssClass="btn-asistencia btn-ausente" />
+                        <asp:TemplateField HeaderText="Presente">
+                            <ItemTemplate>
+                                <asp:Button ID="btnPresente" runat="server" Text="Presente" CommandName="Presente" CommandArgument='<%# Container.DataItemIndex %>' CssClass="btn-asistencia btn-presente" UseSubmitBehavior="false" />
+                            </ItemTemplate>
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="Ausente">
+                            <ItemTemplate>
+                                <asp:Button ID="btnAusente" runat="server" Text="Ausente" CommandName="Ausente" CommandArgument='<%# Container.DataItemIndex %>' CssClass="btn-asistencia btn-ausente" UseSubmitBehavior="false" />
+                            </ItemTemplate>
+                        </asp:TemplateField>
                     </Columns>
                 </asp:GridView>
             </div>

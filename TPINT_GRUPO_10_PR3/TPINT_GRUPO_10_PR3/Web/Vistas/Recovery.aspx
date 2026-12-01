@@ -14,22 +14,24 @@
             <section class="login-card">
                 <h2>Recuperar contraseña</h2>
 
-                <div class="campo">
-                    <asp:Label ID="lblUsuario" runat="server" Text="Usuario" AssociatedControlID="txtUsuario" />
-                    <asp:TextBox ID="txtUsuario" runat="server" CssClass="input" />
-                </div>
+                <asp:Panel ID="pnlRecovery" runat="server" DefaultButton="btnRecuperar">
+                    <div class="campo">
+                        <asp:Label ID="lblUsuario" runat="server" Text="Usuario" AssociatedControlID="txtUsuario" />
+                        <asp:TextBox ID="txtUsuario" runat="server" CssClass="input" />
+                    </div>
 
-                <div class="campo">
-                    <asp:Label ID="lblNueva" runat="server" Text="Nueva contraseña" AssociatedControlID="txtNueva" />
-                    <asp:TextBox ID="txtNueva" runat="server" TextMode="Password" CssClass="input" />
-                </div>
+                    <div class="campo">
+                        <asp:Label ID="lblNueva" runat="server" Text="Nueva contraseña" AssociatedControlID="txtNueva" />
+                        <asp:TextBox ID="txtNueva" runat="server" TextMode="Password" CssClass="input" />
+                    </div>
 
-                <div class="campo">
-                    <asp:Label ID="lblRepetir" runat="server" Text="Repita la contraseña" AssociatedControlID="txtRepetir" />
-                    <asp:TextBox ID="txtRepetir" runat="server" TextMode="Password" CssClass="input" />
-                </div>
-                <asp:Button ID="btnRecuperar" runat="server" Text="Cambiar contraseña" CssClass="btn-login" OnClick="btnRecuperar_Click" />
-                <asp:Label ID="lblMensaje" runat="server" CssClass="mensaje" />
+                    <div class="campo">
+                        <asp:Label ID="lblRepetir" runat="server" Text="Repita la contraseña" AssociatedControlID="txtRepetir" />
+                        <asp:TextBox ID="txtRepetir" runat="server" TextMode="Password" CssClass="input" />
+                    </div>
+                    <asp:Button ID="btnRecuperar" runat="server" Text="Cambiar contraseña" CssClass="btn-login" OnClick="btnRecuperar_Click" />
+                    <asp:Label ID="lblMensaje" runat="server" CssClass="mensaje" />
+                </asp:Panel>
 
                 <asp:HyperLink ID="hlVolver" runat="server" NavigateUrl="~/Web/Vistas/Login.aspx" CssClass="link-volver">Volver al login</asp:HyperLink>
             </section>

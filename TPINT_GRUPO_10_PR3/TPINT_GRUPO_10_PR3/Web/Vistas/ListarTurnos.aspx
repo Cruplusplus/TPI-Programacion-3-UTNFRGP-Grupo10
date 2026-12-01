@@ -10,39 +10,40 @@
         <section class="card">
             <h3><asp:Label ID="LblTitulo"  runat="server" Text="Filtrado de Turnos"></asp:Label></h3>
              <!-- Filtros -->
-            <div class="filter-bar-horizontal">
-                <div class="filter-group">
-                    <label>Busqueda (Paciente):</label>
-                    <asp:TextBox ID="txtBusqueda" runat="server" CssClass="form-control" Placeholder="Apellido o Nombre"></asp:TextBox>
-                </div>
+            <asp:Panel ID="pnlFiltroTurnos" runat="server" DefaultButton="BtnFiltro">
+                <div class="filter-bar-horizontal">
+                    <div class="filter-group">
+                        <label>Busqueda (Paciente):</label>
+                        <asp:TextBox ID="txtBusqueda" runat="server" CssClass="form-control" Placeholder="Apellido o Nombre"></asp:TextBox>
+                    </div>
 
-                <div class="filter-group">
-                    <label>Estado del Turno:</label>
-                    <asp:DropDownList ID="ddlFiltroEstado" runat="server" CssClass="form-control">
-                        <asp:ListItem Text="Seleccione un estado" Value="" />
-                        <asp:ListItem Text="Pendiente" Value="Pendiente" />
-                        <asp:ListItem Text="Presente" Value="Presente" />
-                        <asp:ListItem Text="Ausente" Value="Ausente" />
-                        <asp:ListItem Text="Todos los estados" Value="Todos los estados" />
-                    </asp:DropDownList>
-                </div>
+                    <div class="filter-group">
+                        <label>Estado del Turno:</label>
+                        <asp:DropDownList ID="ddlFiltroEstado" runat="server" CssClass="form-control">
+                            <asp:ListItem Text="Seleccione un estado" Value="" />
+                            <asp:ListItem Text="Pendiente" Value="Pendiente" />
+                            <asp:ListItem Text="Presente" Value="Presente" />
+                            <asp:ListItem Text="Ausente" Value="Ausente" />
+                            <asp:ListItem Text="Todos los estados" Value="Todos los estados" />
+                        </asp:DropDownList>
+                    </div>
 
-                <div class="filter-group">
-                    <label>Fecha Desde:</label>
-                    <asp:TextBox ID="txtFechaDesde" runat="server" CssClass="form-control" TextMode="Date"></asp:TextBox>
-                </div>
-                <div class="filter-group">
-                    <label>Fecha Hasta:</label>
-                    <asp:TextBox ID="txtFechaHasta" runat="server" CssClass="form-control" TextMode="Date"></asp:TextBox>
-                </div>
+                    <div class="filter-group">
+                        <label>Fecha Desde:</label>
+                        <asp:TextBox ID="txtFechaDesde" runat="server" CssClass="form-control" TextMode="Date"></asp:TextBox>
+                    </div>
+                    <div class="filter-group">
+                        <label>Fecha Hasta:</label>
+                        <asp:TextBox ID="txtFechaHasta" runat="server" CssClass="form-control" TextMode="Date"></asp:TextBox>
+                    </div>
 
-           
-            <div class="filter-actions">
-                <asp:Button ID="BtnFiltro" Text="Aplicar Filtros" runat="server" CssClass="btn btn-primary" OnClick="BtnFiltro_Click" />
-                <asp:Button ID="btnMostrarTodos" Text="Mostrar Todos" runat="server" CssClass="btn btn-secondary" OnClick="btnMostrarTodos_Click" />    
-                <asp:Label ID="lblMensaje" runat="server" CssClass="mensaje-feedback" Font-Bold="True"></asp:Label>
-            </div>
+               
+                <div class="filter-actions">
+                    <asp:Button ID="BtnFiltro" Text="Aplicar Filtros" runat="server" CssClass="btn btn-primary" OnClick="BtnFiltro_Click" />
+                    <asp:Button ID="btnMostrarTodos" Text="Mostrar Todos" runat="server" CssClass="btn btn-secondary" OnClick="btnMostrarTodos_Click" CausesValidation="false" />    
+                    <asp:Label ID="lblMensaje" runat="server" CssClass="mensaje-feedback" Font-Bold="True"></asp:Label>
                 </div>
+            </asp:Panel>
             <div class="table-responsive">
                 <br />
 
@@ -64,8 +65,8 @@
                         </asp:TemplateField>
                         <asp:TemplateField HeaderText="Marcar">
                             <ItemTemplate>
-                                <asp:Button ID="btnPresente" runat="server" Text="Presente" CommandName="MarcarPresente" CommandArgument='<%# Container.DataItemIndex %>' CssClass="btn btn-secondary" />
-                                <asp:Button ID="btnAusente" runat="server" Text="Ausente" CommandName="MarcarAusente" CommandArgument='<%# Container.DataItemIndex %>' CssClass="btn btn-secondary" />
+                                <asp:Button ID="btnPresente" runat="server" Text="Presente" CommandName="MarcarPresente" CommandArgument='<%# Container.DataItemIndex %>' CssClass="btn btn-secondary" UseSubmitBehavior="false" />
+                                <asp:Button ID="btnAusente" runat="server" Text="Ausente" CommandName="MarcarAusente" CommandArgument='<%# Container.DataItemIndex %>' CssClass="btn btn-secondary" UseSubmitBehavior="false" />
                             </ItemTemplate>
                         </asp:TemplateField>
                         <asp:TemplateField HeaderText="Observaciones">
@@ -75,7 +76,7 @@
                         </asp:TemplateField>
                         <asp:TemplateField HeaderText="Actualizar">
                             <ItemTemplate>
-                                <asp:Button ID="btnActualizar" runat="server" Text="Actualizar" CommandName="ActualizarTurno" CommandArgument='<%# Container.DataItemIndex %>' CssClass="btn btn-primary" />
+                                <asp:Button ID="btnActualizar" runat="server" Text="Actualizar" CommandName="ActualizarTurno" CommandArgument='<%# Container.DataItemIndex %>' CssClass="btn btn-primary" UseSubmitBehavior="false" />
                             </ItemTemplate>
                         </asp:TemplateField>
                     </Columns>

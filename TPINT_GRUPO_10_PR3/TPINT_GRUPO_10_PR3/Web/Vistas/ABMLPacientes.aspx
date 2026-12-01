@@ -67,7 +67,7 @@
 
             <div class="form-actions">
                 <asp:Button ID="btnGuardar" runat="server" Text="Guardar" CssClass="btn btn-primary" OnClick="btnGuardar_Click" />
-                <asp:Button ID="btnCancelar" runat="server" Text="Cancelar" CssClass="btn btn-secondary" OnClick="btnCancelar_Click" />
+                <asp:Button ID="btnCancelar" runat="server" Text="Cancelar" CssClass="btn btn-secondary" OnClick="btnCancelar_Click" CausesValidation="false" />
                 <asp:Label ID="lblMensaje" runat="server" Font-Bold="true"></asp:Label>
             </div>
         </section>
@@ -76,27 +76,29 @@
         <section class="card">
             <h3>Listado de Pacientes</h3>
 
-            <div class="filter-bar">
-                <div class="form-group" style="flex: 2; min-width: 200px;">
-                    <label>Buscar (DNI, Nombre o Apellido)</label>
-                    <asp:TextBox ID="txtBuscar" runat="server" CssClass="form-control" placeholder="Buscar..."></asp:TextBox>
+            <asp:Panel ID="pnlFiltroPacientes" runat="server" DefaultButton="btnFiltrar">
+                <div class="filter-bar">
+                    <div class="form-group" style="flex: 2; min-width: 200px;">
+                        <label>Buscar (DNI, Nombre o Apellido)</label>
+                        <asp:TextBox ID="txtBuscar" runat="server" CssClass="form-control" placeholder="Buscar..."></asp:TextBox>
+                    </div>
+                    <div class="form-group" style="flex: 1; min-width: 160px;">
+                        <label>Provincia</label>
+                        <asp:DropDownList ID="ddlFiltroProvincia" runat="server" CssClass="form-control"></asp:DropDownList>
+                    </div>
+                    <div class="form-group" style="flex: 1; min-width: 140px;">
+                        <label>Sexo</label>
+                        <asp:DropDownList ID="ddlFiltroSexo" runat="server" CssClass="form-control">
+                            <asp:ListItem Text="Todos" Value="" />
+                            <asp:ListItem Text="Masculino" Value="Masculino" />
+                            <asp:ListItem Text="Femenino" Value="Femenino" />
+                            <asp:ListItem Text="Otro" Value="Otro" />
+                        </asp:DropDownList>
+                    </div>
+                    <asp:Button ID="btnFiltrar" runat="server" Text="Filtrar" CssClass="btn btn-primary" OnClick="btnFiltrar_Click" CausesValidation ="false" />
+                    <asp:Button ID="btnLimpiarFiltro" runat="server" Text="Limpiar" CssClass="btn btn-secondary" OnClick="btnLimpiarFiltro_Click" CausesValidation ="false" />
                 </div>
-                <div class="form-group" style="flex: 1; min-width: 160px;">
-                    <label>Provincia</label>
-                    <asp:DropDownList ID="ddlFiltroProvincia" runat="server" CssClass="form-control"></asp:DropDownList>
-                </div>
-                <div class="form-group" style="flex: 1; min-width: 140px;">
-                    <label>Sexo</label>
-                    <asp:DropDownList ID="ddlFiltroSexo" runat="server" CssClass="form-control">
-                        <asp:ListItem Text="Todos" Value="" />
-                        <asp:ListItem Text="Masculino" Value="Masculino" />
-                        <asp:ListItem Text="Femenino" Value="Femenino" />
-                        <asp:ListItem Text="Otro" Value="Otro" />
-                    </asp:DropDownList>
-                </div>
-                <asp:Button ID="btnFiltrar" runat="server" Text="Filtrar" CssClass="btn btn-primary" OnClick="btnFiltrar_Click" CausesValidation ="false" />
-                <asp:Button ID="btnLimpiarFiltro" runat="server" Text="Limpiar" CssClass="btn btn-secondary" OnClick="btnLimpiarFiltro_Click" CausesValidation ="false" />
-            </div>
+            </asp:Panel>
 
             <div class="table-responsive">
                 <asp:GridView ID="gvPacientes" runat="server" AutoGenerateColumns="False"
@@ -117,10 +119,10 @@
                         <asp:TemplateField HeaderText="Acciones">
                             <ItemTemplate>
                                 <asp:Button ID="btnEditar" runat="server" Text="Modificar" CommandName="Modificar"
-                                    CommandArgument='<%# Eval("DNI") %>' CssClass="btn btn-edit" />
+                                    CommandArgument='<%# Eval("DNI") %>' CssClass="btn btn-edit" UseSubmitBehavior="false" />
                                 <asp:Button ID="btnEliminar" runat="server" Text="Eliminar" CommandName="Eliminar"
                                     CommandArgument='<%# Eval("DNI") %>' CssClass="btn btn-delete"
-                                    OnClientClick="return confirm('¿Eliminar este paciente?');" />
+                                    OnClientClick="return confirm('¿Eliminar este paciente?');" UseSubmitBehavior="false" />
                             </ItemTemplate>
                         </asp:TemplateField>
                     </Columns>
