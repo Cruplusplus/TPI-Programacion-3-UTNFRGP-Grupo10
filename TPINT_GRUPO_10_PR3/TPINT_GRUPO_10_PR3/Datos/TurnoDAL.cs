@@ -68,7 +68,7 @@ namespace TPINT_GRUPO_10_PR3.Datos
 
                     datos.SetearParametro("@IdPaciente", turno.IdPaciente);
                     datos.SetearParametro("@EstadoPaciente", true);
-                    datos.SetearParametro("@Estado", turno.Estado);
+                    datos.SetearParametro("@Estado", turno.EstadoTurno);
 
                     datos.EjecutarLectura();
 
@@ -92,7 +92,7 @@ namespace TPINT_GRUPO_10_PR3.Datos
 
                     datos.SetearParametro("@IdPaciente", turno.IdPaciente);
                     datos.SetearParametro("@EstadoPaciente", true);
-                    datos.SetearParametro("@Estado", turno.Estado);
+                    datos.SetearParametro("@Estado", turno.EstadoTurno);
 
                     datos.EjecutarLectura();
 
