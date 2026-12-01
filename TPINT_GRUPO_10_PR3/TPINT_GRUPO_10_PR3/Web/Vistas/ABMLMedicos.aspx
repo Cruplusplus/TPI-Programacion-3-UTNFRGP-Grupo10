@@ -198,25 +198,27 @@
         <section class="card" style="margin-top: 24px;">
             <h3>Listado de Médicos Activos</h3>
 
-            <div class="filter-bar">
-                <asp:TextBox ID="txtFiltro" runat="server" CssClass="form-control" Placeholder="Buscar por apellido, nombre o legajo..."></asp:TextBox>
-                <asp:DropDownList ID="ddlFiltroEspecialidad" runat="server" CssClass="form-control">
-                </asp:DropDownList>
+            <asp:Panel ID="pnlFiltro" runat="server" DefaultButton="btnFiltrar">
+                <div class="filter-bar">
+                    <asp:TextBox ID="txtFiltro" runat="server" CssClass="form-control" Placeholder="Buscar por apellido, nombre o legajo..."></asp:TextBox>
+                    <asp:DropDownList ID="ddlFiltroEspecialidad" runat="server" CssClass="form-control">
+                    </asp:DropDownList>
 
-                <asp:DropDownList ID="ddlFiltroDia" runat="server" CssClass="form-control">
-                    <asp:ListItem Text="-- Todos los días --" Value="-1" />
-                    <asp:ListItem Text="Domingo" Value="0" />
-                    <asp:ListItem Text="Lunes" Value="1" />
-                    <asp:ListItem Text="Martes" Value="2" />
-                    <asp:ListItem Text="Miércoles" Value="3" />
-                    <asp:ListItem Text="Jueves" Value="4" />
-                    <asp:ListItem Text="Viernes" Value="5" />
-                    <asp:ListItem Text="Sábado" Value="6" />
-                </asp:DropDownList>
+                    <asp:DropDownList ID="ddlFiltroDia" runat="server" CssClass="form-control">
+                        <asp:ListItem Text="-- Todos los días --" Value="-1" />
+                        <asp:ListItem Text="Domingo" Value="0" />
+                        <asp:ListItem Text="Lunes" Value="1" />
+                        <asp:ListItem Text="Martes" Value="2" />
+                        <asp:ListItem Text="Miércoles" Value="3" />
+                        <asp:ListItem Text="Jueves" Value="4" />
+                        <asp:ListItem Text="Viernes" Value="5" />
+                        <asp:ListItem Text="Sábado" Value="6" />
+                    </asp:DropDownList>
 
-                <asp:Button ID="btnFiltrar" runat="server" Text="Filtrar" CssClass="btn btn-primary" CausesValidation="false" OnClick="btnFiltrar_Click" />
-                <asp:Button ID="btnMostrarTodos" runat="server" Text="Mostrar Todos" CssClass="btn btn-secondary" CausesValidation="false" OnClick="btnMostrarTodos_Click" />
-            </div>
+                    <asp:Button ID="btnFiltrar" runat="server" Text="Filtrar" CssClass="btn btn-primary" CausesValidation="false" OnClick="btnFiltrar_Click" />
+                    <asp:Button ID="btnMostrarTodos" runat="server" Text="Mostrar Todos" CssClass="btn btn-secondary" CausesValidation="false" OnClick="btnMostrarTodos_Click" />
+                </div>
+            </asp:Panel>
 
             <div class="table-responsive">
                 <asp:GridView ID="GridViewMedicos" runat="server" AutoGenerateColumns="False" AllowPaging="True" PageSize="5"
