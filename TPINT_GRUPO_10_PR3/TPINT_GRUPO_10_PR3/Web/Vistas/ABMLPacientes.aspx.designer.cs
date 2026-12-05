@@ -1,10 +1,10 @@
 ﻿//------------------------------------------------------------------------------
-// <generado automaticamente>
-//     Este codigo fue generado por una herramienta.
+// <generado automáticamente>
+//     Este código fue generado por una herramienta.
 //
-//     Los cambios en este archivo podrian causar un comportamiento incorrecto y se perderan si
-//     se vuelve a generar el codigo. 
-// </generado automaticamente>
+//     Los cambios en este archivo podrían causar un comportamiento incorrecto y se perderán si
+//     se vuelve a generar el código. 
+// </generado automáticamente>
 //------------------------------------------------------------------------------
 
 namespace TPINT_GRUPO_10_PR3
@@ -18,8 +18,8 @@ namespace TPINT_GRUPO_10_PR3
         /// Control lblTituloForm.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblTituloForm;
 
@@ -27,8 +27,8 @@ namespace TPINT_GRUPO_10_PR3
         /// Control txtDni.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtDni;
 
@@ -36,8 +36,8 @@ namespace TPINT_GRUPO_10_PR3
         /// Control txtNombre.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtNombre;
 
@@ -45,8 +45,8 @@ namespace TPINT_GRUPO_10_PR3
         /// Control txtApellido.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtApellido;
 
@@ -54,8 +54,8 @@ namespace TPINT_GRUPO_10_PR3
         /// Control ddlSexo.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlSexo;
 
@@ -63,8 +63,8 @@ namespace TPINT_GRUPO_10_PR3
         /// Control txtNacionalidad.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtNacionalidad;
 
@@ -72,8 +72,8 @@ namespace TPINT_GRUPO_10_PR3
         /// Control txtFechaNac.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtFechaNac;
 
@@ -81,8 +81,8 @@ namespace TPINT_GRUPO_10_PR3
         /// Control txtDireccion.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtDireccion;
 
@@ -90,8 +90,8 @@ namespace TPINT_GRUPO_10_PR3
         /// Control ddlProvincia.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlProvincia;
 
@@ -99,8 +99,8 @@ namespace TPINT_GRUPO_10_PR3
         /// Control ddlLocalidad.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlLocalidad;
 
@@ -108,8 +108,8 @@ namespace TPINT_GRUPO_10_PR3
         /// Control txtEmail.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtEmail;
 
@@ -117,8 +117,8 @@ namespace TPINT_GRUPO_10_PR3
         /// Control txtTelefono.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtTelefono;
 
@@ -126,8 +126,8 @@ namespace TPINT_GRUPO_10_PR3
         /// Control btnGuardar.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnGuardar;
 
@@ -135,8 +135,8 @@ namespace TPINT_GRUPO_10_PR3
         /// Control btnCancelar.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCancelar;
 
@@ -144,17 +144,26 @@ namespace TPINT_GRUPO_10_PR3
         /// Control lblMensaje.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblMensaje;
+
+        /// <summary>
+        /// Control pnlFiltroPacientes.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlFiltroPacientes;
 
         /// <summary>
         /// Control txtBuscar.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtBuscar;
 
@@ -162,8 +171,8 @@ namespace TPINT_GRUPO_10_PR3
         /// Control ddlFiltroProvincia.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlFiltroProvincia;
 
@@ -171,8 +180,8 @@ namespace TPINT_GRUPO_10_PR3
         /// Control ddlFiltroSexo.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlFiltroSexo;
 
@@ -180,8 +189,8 @@ namespace TPINT_GRUPO_10_PR3
         /// Control btnFiltrar.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnFiltrar;
 
@@ -189,8 +198,8 @@ namespace TPINT_GRUPO_10_PR3
         /// Control btnLimpiarFiltro.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnLimpiarFiltro;
 
@@ -198,8 +207,8 @@ namespace TPINT_GRUPO_10_PR3
         /// Control gvPacientes.
         /// </summary>
         /// <remarks>
-        /// Campo generado automaticamente.
-        /// Para modificarlo, mueva la declaracion del campo del archivo del diseñador al archivo de codigo subyacente.
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.GridView gvPacientes;
     }

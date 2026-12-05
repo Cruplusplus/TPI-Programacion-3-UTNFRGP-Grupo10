@@ -188,6 +188,7 @@
 
             <!-- Acciones -->
             <div class="form-actions">
+                <asp:ValidationSummary ID="vsMedico" runat="server" ValidationGroup="GrupoMedico" ForeColor="Red" />
                 <asp:Button ID="btnGuardar" runat="server" Text="Guardar Médico" CssClass="btn btn-primary" OnClick="btnGuardar_Click" ValidationGroup="GrupoMedico" />
                 <asp:Button ID="btnLimpiar" runat="server" Text="Limpiar" CssClass="btn btn-secondary" CausesValidation="false" OnClick="btnLimpiar_Click" />
                 <asp:Label ID="lblMensaje" runat="server" CssClass="mensaje-feedback"></asp:Label>
@@ -222,7 +223,8 @@
 
             <div class="table-responsive">
                 <asp:GridView ID="GridViewMedicos" runat="server" AutoGenerateColumns="False" AllowPaging="True" PageSize="5"
-                    CssClass="grid-medicos" OnPageIndexChanging="GridViewMedicos_PageIndexChanging" OnRowCommand="GridViewMedicos_RowCommand"
+                    CssClass="grid-medicos" EmptyDataText="No se encontraron médicos que coincidan con los criterios de búsqueda."
+                    OnPageIndexChanging="GridViewMedicos_PageIndexChanging" OnRowCommand="GridViewMedicos_RowCommand"
                     OnRowDataBound="GridViewMedicos_RowDataBound" DataKeyNames="IdPersona">
                     <Columns>
                         <asp:BoundField DataField="Legajo" HeaderText="Legajo" />
@@ -234,14 +236,17 @@
                         <asp:BoundField DataField="Horario" HeaderText="Horario" />
                         <asp:BoundField DataField="CorreoElectronico" HeaderText="Correo" />
                         <asp:BoundField DataField="Telefono" HeaderText="Teléfono" />
-                        <asp:TemplateField HeaderText="Editar">
-                            <ItemTemplate>
-                                <asp:Button ID="btnEditar" runat="server" Text="Editar" CommandName="EventoEditar" CommandArgument='<%# Container.DataItemIndex %>' CssClass="btn btn-secondary" UseSubmitBehavior="false" />
-                            </ItemTemplate>
-                        </asp:TemplateField>
-                        <asp:TemplateField HeaderText="Eliminar">
-                            <ItemTemplate>
-                                <asp:Button ID="btnEliminar" runat="server" Text="Eliminar" CommandName="EventoEliminar" CommandArgument='<%# Container.DataItemIndex %>' CssClass="btn btn-delete" UseSubmitBehavior="false" />
+                        <asp:TemplateField HeaderText="Acciones">
+                        <ItemTemplate>
+                        <div style="display: flex; gap: 6px; justify-content: center; align-items: center;">
+                        <asp:Button ID="btnEditar" runat="server" Text="Editar" 
+                        CommandName="EventoEditar" CommandArgument='<%# Eval("IdPersona") %>' 
+                        CausesValidation="false" CssClass="btn btn-secondary" />
+                        <asp:Button ID="btnEliminar" runat="server" Text="Eliminar" 
+                        CommandName="EventoEliminar" CommandArgument='<%# Eval("IdPersona") %>' 
+                        CausesValidation="false" CssClass="btn btn-delete" 
+                        OnClientClick="return confirm('¿Está seguro que desea dar de baja a este médico?');" />
+                                </div>
                             </ItemTemplate>
                         </asp:TemplateField>
                     </Columns>

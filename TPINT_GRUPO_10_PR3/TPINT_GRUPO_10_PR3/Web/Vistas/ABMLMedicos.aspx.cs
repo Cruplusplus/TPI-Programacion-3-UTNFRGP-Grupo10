@@ -260,8 +260,7 @@ namespace TPINT_GRUPO_10_PR3
 
             try
             {
-                int index = Convert.ToInt32(e.CommandArgument);
-                int idMedico = Convert.ToInt32(GridViewMedicos.DataKeys[index].Value);
+                int idMedico = Convert.ToInt32(e.CommandArgument);
 
                 if (e.CommandName == "EventoEliminar")
                 {
@@ -406,14 +405,6 @@ namespace TPINT_GRUPO_10_PR3
 
         protected void GridViewMedicos_RowDataBound(object sender, GridViewRowEventArgs e)
         {
-            if (e.Row.RowType == DataControlRowType.DataRow)
-            {
-                Button btnEliminar = e.Row.Cells[10].Controls[0] as Button;
-                if (btnEliminar != null)
-                {
-                    btnEliminar.OnClientClick = "return confirm('¿Esta seguro que desea dar de baja a este medico?');";
-                }
-            }
         }
     }
 }

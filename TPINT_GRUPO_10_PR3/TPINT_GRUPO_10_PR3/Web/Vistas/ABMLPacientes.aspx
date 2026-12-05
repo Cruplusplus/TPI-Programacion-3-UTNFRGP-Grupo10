@@ -119,10 +119,13 @@
                         <asp:TemplateField HeaderText="Acciones">
                             <ItemTemplate>
                                 <asp:Button ID="btnEditar" runat="server" Text="Modificar" CommandName="Modificar"
-                                    CommandArgument='<%# Eval("DNI") %>' CssClass="btn btn-edit" UseSubmitBehavior="false" />
+
+                                    CommandArgument='<%# Eval("DNI") %>' CssClass="btn btn-edit" CausesValidation ="false"/>
+                                    
                                 <asp:Button ID="btnEliminar" runat="server" Text="Eliminar" CommandName="Eliminar"
-                                    CommandArgument='<%# Eval("DNI") %>' CssClass="btn btn-delete"
-                                    OnClientClick="return confirm('¿Eliminar este paciente?');" UseSubmitBehavior="false" />
+                                    CommandArgument='<%# Eval("DNI") %>' CssClass="btn btn-delete" CausesValidation="false"
+                                    OnClientClick="return confirm('¿Eliminar este paciente?');" />
+
                             </ItemTemplate>
                         </asp:TemplateField>
                     </Columns>

@@ -167,6 +167,7 @@ namespace TPINT_GRUPO_10_PR3.Vistas
                     lblAusentesMed.Text = $"Ausentes: {ausentes} ({porcAusentes:0.##}%)";
                     lblPendientesMed.Text = $"Pendientes: {pendientes} ({porcPendientes:0.##}%)";
 
+
                     MostrarMensaje(lblMensajeMed, "Informe por medico generado correctamente.", true);
                 }
                 else
